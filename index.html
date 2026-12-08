@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SoulTalk Books Café · Your Mood, Your Choice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--cream:#f5efe0;
+--cream2:#fbf7ec;
+--green:#1f3a2e;
+--sage:#9db08a;
+--sage-l:#dfe6d0;
+--mute:#5d6b61;
+--line:#d8d6bd;
+--font-en:'Amazon Ember','Plus Jakarta Sans','Inter',system-ui,-apple-system,sans-serif;
+--font-ar:'Cairo','Tajawal','Plus Jakarta Sans',system-ui,-apple-system,sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--cream);
+color:var(--green);
+font-family:var(--font-en);
+font-variant-numeric:tabular-nums;
+line-height:1.6;
+padding-top:env(safe-area-inset-top,0px)
+}
+button,input,select,textarea{
+font-family:inherit;
+font-variant-numeric:inherit
+}
+a{color:inherit}
+header{
+position:sticky;
+top:0;
+z-index:5;
+background:var(--cream);
+border-bottom:1px solid var(--line)
+}
+.nav{
+max-width:1000px;
+margin:0 auto;
+padding:10px 18px;
+display:flex;
+align-items:center;
+gap:12px;
+flex-wrap:wrap
+}
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+font-weight:800;
+letter-spacing:.08em
+}
+.top-controls{
+display:flex;
+align-items:center;
+gap:8px;
+margin-inline-start:auto;
+flex-wrap:wrap
+}
+.lang{
+display:flex;
+gap:2px;
+background:var(--sage-l);
+border-radius:99px;
+padding:3px;
+font:700 13px var(--font-en)
+}
+.lang button{
+border:0;
+background:transparent;
+color:var(--green);
+border-radius:99px;
+padding:5px 12px;
+cursor:pointer;
+font:inherit
+}
+.lang button.on{background:var(--green);color:var(--cream)}
+.auth-slot{
+display:flex;
+align-items:center;
+gap:6px
+}
+.authb{
+border:1.5px solid #5f7550;
+background:var(--sage-l);
+color:var(--green);
+border-radius:10px;
+padding:6px 13px;
+font:600 13px var(--font-en);
+cursor:pointer;
+transition:.2s
+}
+.authb:hover{
+background:var(--sage);
+border-color:var(--green)
+}
+.auth-user{
+font:600 12px var(--font-en);
+padding:5px 10px;
+border-radius:10px;
+background:var(--cream2);
+border:1px solid var(--line)
+}
+nav{
+display:flex;
+gap:4px;
+flex-wrap:wrap;
+font-family:var(--font-en);
+font-weight:600;
+font-size:14px;
+align-items:center;
+width:100%
+}
+@media(min-width:900px){
+nav{width:auto;margin-inline-start:auto}
+.top-controls{margin-inline-start:0;order:2}
+nav{order:3}
+}
+nav a{
+padding:6px 10px;
+border-radius:99px;
+text-decoration:none
+}
+nav a.on,nav a:hover{background:var(--sage-l)}
+.cartb{background:var(--green);color:var(--cream)}
+.modal-bg{
+position:fixed;
+inset:0;
+background:rgba(31,58,46,.45);
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+z-index:30
+}
+.modal-bg.on{display:flex}
+.modal{
+background:var(--cream2);
+border:1.5px solid var(--line);
+border-radius:18px;
+padding:22px;
+width:100%;
+max-width:410px;
+box-shadow:0 16px 40px rgba(31,58,46,.22)
+}
+.modal-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px
+}
+.modal-tabs{
+display:flex;
+gap:6px;
+margin-bottom:10px;
+flex-wrap:wrap
+}
+.auth-method-switch{
+display:flex;
+gap:6px;
+margin-bottom:10px
+}
+.modal input{
+width:100%;
+display:block;
+margin:8px 0;
+padding:11px 14px;
+border-radius:12px;
+border:1.5px solid var(--line);
+background:var(--cream);
+font:15px var(--font-en);
+color:var(--green)
+}
+.modal-msg{
+min-height:20px;
+margin:8px 0;
+font:13px var(--font-en);
+color:#8a3b2a
+}
+.modal-msg.ok{color:#1f3a2e}
+.mood-popup-desc{
+margin:8px 0 18px;
+font-size:15px;
+color:var(--mute);
+line-height:1.65
+}
+.mood-popup-actions{
+display:flex;
+gap:10px;
+justify-content:flex-end;
+flex-wrap:wrap
+}
+main{
+max-width:1000px;
+margin:0 auto;
+padding:26px 18px 60px;
+min-height:70vh
+}
+.page{display:none}
+.page.on{display:block}
+h1{
+font-size:clamp(32px,7vw,56px);
+font-weight:800;
+line-height:1.1;
+margin:6px 0 12px
+}
+h2{font-size:28px;font-weight:700;margin:0 0 8px}
+.eyebrow{
+font:700 12px var(--font-en);
+letter-spacing:.16em;
+text-transform:uppercase;
+color:#5f7550
+}
+.lead{font-size:18px;color:var(--mute);max-width:640px}
+.btn{
+display:inline-block;
+background:var(--green);
+color:var(--cream);
+border:0;
+border-radius:99px;
+padding:12px 24px;
+font:700 15px var(--font-en);
+cursor:pointer;
+text-decoration:none
+}
+.btn.alt{
+background:transparent;
+color:var(--green);
+border:1.5px solid var(--green)
+}
+.btn.sm{padding:8px 16px;font-size:13px}
+.btn.ok{background:var(--sage);color:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{
+display:grid;
+gap:26px;
+align-items:center;
+margin-bottom:34px
+}
+@media(min-width:760px){
+.hero{grid-template-columns:1.2fr 1fr}
+}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{
+aspect-ratio:1;
+border-radius:18px;
+background:var(--sage-l);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:54px;
+overflow:hidden;
+position:relative
+}
+.tile:nth-child(2){background:var(--sage)}
+.tile:nth-child(3){background:var(--green)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{
+background:var(--cream2);
+border:1px solid var(--line);
+border-radius:16px;
+padding:16px
+}
+.mood{
+text-align:start;
+font:inherit;
+color:inherit;
+cursor:pointer;
+transition:.2s
+}
+.mood:hover{border-color:var(--sage);transform:translateY(-2px)}
+.mood b{display:block;font-size:19px;font-weight:700}
+.mood span{font-size:14px;color:var(--mute)}
+.mood .e{font-size:28px}
+.steps{display:flex;gap:6px;margin:6px 0 20px}
+.steps i{
+flex:1;height:4px;border-radius:9px;background:var(--line)
+}
+.steps i.on{background:var(--green)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.opt{
+border:1.5px solid var(--green);
+background:transparent;
+color:var(--green);
+border-radius:99px;
+padding:10px 20px;
+font:600 15px var(--font-en);
+cursor:pointer
+}
+.opt:hover{background:var(--sage-l)}
+.opt.on{background:var(--green);color:var(--cream)}
+.discount-banner{
+background:var(--sage-l);
+border:1.5px solid #5f7550;
+border-radius:16px;
+padding:14px 18px;
+margin:0 0 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap
+}
+.discount-banner b{font-size:16px;display:block}
+.discount-banner span{font-size:13px;color:var(--mute)}
+.rec{display:flex;gap:14px}
+.rec .ph{
+flex:0 0 76px;
+height:76px;
+border-radius:12px;
+background:var(--sage-l);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px
+}
+.k{
+font:700 11px var(--font-en);
+letter-spacing:.12em;
+text-transform:uppercase;
+color:#5f7550
+}
+.rec h3,.bk h3{margin:2px 0;font-size:18px;font-weight:700}
+.rec p,.bk p{margin:4px 0;font-size:15px;color:var(--mute)}
+.pr{font:700 14px var(--font-en)}
+.cover{
+position:relative;
+overflow:hidden;
+flex:0 0 88px;
+height:128px;
+border-radius:3px 8px 8px 3px;
+background:linear-gradient(155deg,#1f3a2e 0%,#3c5a4a 65%,#5f7550 100%);
+color:var(--cream);
+font-size:10px;
+font-weight:700;
+padding:7px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+box-shadow:0 4px 10px rgba(31,58,46,.25)
+}
+.cover img.real-cov{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:2
+}
+.cover svg.art-cov{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+display:block;
+z-index:0
+}
+.cover .cov-txt{
+position:relative;
+z-index:1;
+line-height:1.25
+}
+.cover.s{
+background:linear-gradient(155deg,#dfe6d0 0%,#9db08a 75%,#7d936c 100%);
+color:var(--green)
+}
+.bk{display:flex;gap:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+input[type=search],input[type=date],input[type=time],input[type=text],input[type=number],select,textarea{
+font:15px var(--font-en);
+color:var(--green)
+}
+input[type=search]{
+flex:1;
+min-width:200px;
+padding:11px 16px;
+border-radius:99px;
+border:1.5px solid var(--line);
+background:var(--cream2)
+}
+.chip{
+border:1.5px solid var(--line);
+background:var(--cream2);
+color:var(--green);
+border-radius:99px;
+padding:8px 14px;
+font:600 13px var(--font-en);
+cursor:pointer
+}
+.chip.on{
+background:var(--green);
+color:var(--cream);
+border-color:var(--green)
+}
+.chip.disabled-soon{
+opacity:.55;
+cursor:not-allowed;
+background:var(--cream);
+border-style:dashed
+}
+.chip.del:hover{
+background:#f6e2de;
+border-color:#8a3b2a;
+color:#8a3b2a
+}
+.cart{
+margin-top:30px;
+background:var(--sage-l);
+border-radius:16px;
+padding:18px
+}
+.cart div.l{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:6px 0;
+border-bottom:1px solid var(--sage)
+}
+.disc-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+margin:10px 0;
+padding:10px 14px;
+border-radius:12px;
+background:var(--cream2);
+border:1px solid var(--sage)
+}
+.note{
+font-size:13px;
+color:var(--mute);
+font-family:var(--font-en)
+}
+.cols{display:grid;gap:16px}
+@media(min-width:760px){
+.cols{grid-template-columns:1fr 1fr}
+}
+.link-box{
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+gap:12px
+}
+.contact-below{
+margin-top:20px;
+padding-top:16px;
+border-top:1px solid var(--line);
+display:grid;
+gap:10px
+}
+.pill{
+display:inline-block;
+font:600 12px var(--font-en);
+background:var(--sage-l);
+border-radius:99px;
+padding:3px 10px
+}
+.cal-row{
+display:flex;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+margin:10px 0
+}
+.cal-row input[type=date]{
+padding:7px 12px;
+border-radius:10px;
+border:1.5px solid var(--line);
+background:var(--cream);
+font-size:13px
+}
+.create-ws{
+margin-top:26px;
+background:var(--cream2);
+border:1.5px solid var(--line);
+border-radius:18px;
+padding:20px
+}
+.create-ws .form-grid{
+display:grid;
+gap:10px;
+margin:12px 0
+}
+@media(min-width:680px){
+.create-ws .form-grid{grid-template-columns:1fr 1fr}
+}
+.create-ws input,.create-ws select,.create-ws textarea{
+width:100%;
+padding:10px 14px;
+border-radius:12px;
+border:1.5px solid var(--line);
+background:var(--cream)
+}
+.create-ws textarea{min-height:80px;resize:vertical}
+footer{
+background:var(--green);
+color:var(--cream);
+text-align:center;
+padding:26px 18px calc(26px + env(safe-area-inset-bottom,0px));
+font-size:15px
+}
+.brand svg{width:40px;height:40px}
+
+html[dir=rtl] body{
+font-family:var(--font-ar);
+line-height:1.75
+}
+html[dir=rtl] .eyebrow,html[dir=rtl] .k{letter-spacing:0;text-transform:none}
+html[dir=rtl] .cover{border-radius:8px 3px 3px 8px;direction:ltr}
+html[dir=rtl] .en{direction:ltr;text-align:right;font-family:var(--font-en)}
+html[dir=rtl] .az{justify-content:flex-end}
+html[dir=rtl] h1{line-height:1.25}
+
+.azwrap{margin:6px 0 14px}
+.az{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.az .chip{min-width:34px;text-align:center;padding:6px 8px}
+.az .chip.none{opacity:.4}
+.az .chip.none.on{opacity:1}
+
+.cart div.l{flex-wrap:wrap;align-items:center}
+.qty{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 14px var(--font-en)}
+.qty .chip{padding:4px 10px}
+.incart{
+display:inline-block;
+margin-inline-start:6px;
+font:600 12px var(--font-en);
+background:var(--sage);
+border-radius:99px;
+padding:2px 9px
+}
+
+.co{margin-top:12px}
+.fulfill{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.pay{display:grid;gap:8px;margin:10px 0}
+.pm{
+display:flex;
+align-items:center;
+gap:12px;
+background:var(--cream2);
+border:1.5px solid var(--line);
+border-radius:14px;
+padding:12px 14px;
+cursor:pointer;
+font-family:var(--font-en)
+}
+.pm:hover{border-color:var(--sage)}
+.pm.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.pm input{accent-color:var(--green);width:18px;height:18px;margin:0}
+.pm .pi{font-size:24px}
+.pm .note{display:block}
+.pnote{min-height:22px;margin:8px 0 12px}
+.pnote.bad{color:#8a3b2a}
+
+.rv-wrap{
+display:grid;
+gap:20px;
+margin-top:16px
+}
+.rvf{
+padding:20px;
+border-radius:18px
+}
+.rvf input,.rvf select,.rvf textarea{
+width:100%;
+display:block;
+margin:0;
+padding:12px 15px;
+border-radius:14px;
+border:1.5px solid var(--line);
+background:var(--cream);
+font:15px var(--font-en);
+color:var(--green)
+}
+.rvf textarea{resize:vertical;min-height:105px;margin-top:12px}
+.rvfoot{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+margin-top:14px
+}
+.rv-header-bar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+margin:8px 0 4px
+}
+.rv{
+padding:18px;
+border-radius:18px
+}
+.rvh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rvt{white-space:pre-wrap;word-wrap:break-word;margin:10px 0 12px;font-size:16px}
+.rva{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rva .chip.on{background:var(--green);color:var(--cream);border-color:var(--green)}
+.rps{margin-top:14px;display:grid;gap:8px}
+.rp{
+background:var(--sage-l);
+border-radius:12px;
+padding:11px 14px;
+margin-inline-start:14px
+}
+.rp-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+flex-wrap:wrap
+}
+.rp p{margin:6px 0 0;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+.rpf{
+margin-top:12px;
+margin-inline-start:14px;
+padding:12px;
+border-radius:14px;
+background:var(--cream);
+border:1px solid var(--line)
+}
+.rpf textarea{
+width:100%;
+display:block;
+margin:6px 0;
+padding:9px 14px;
+border-radius:12px;
+border:1.5px solid var(--line);
+background:var(--cream2);
+font:14px var(--font-en);
+color:var(--green)
+}
+
+#toast{
+position:fixed;
+left:50%;
+bottom:calc(24px + env(safe-area-inset-bottom,0px));
+transform:translate(-50%,20px);
+background:var(--green);
+color:var(--cream);
+font:600 14px var(--font-en);
+padding:10px 18px;
+border-radius:99px;
+opacity:0;
+pointer-events:none;
+transition:.25s;
+z-index:20;
+max-width:90vw;
+text-align:center
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="brand" href="#home"><svg width="40" height="40" viewBox="0 0 240 240" role="img" aria-label="SoulTalk logo"><circle cx="120" cy="120" r="120" fill="#086978"/><text x="120" y="136" text-anchor="middle" font-family="Optima,'Gill Sans',system-ui,sans-serif" font-size="40" fill="#ffffff" textLength="210" lengthAdjust="spacingAndGlyphs">SOULTALK</text></svg>SOULTALK</a>
+<div class="top-controls">
+<div class="lang" id="lang" role="group" aria-label="Language / اللغة">
+<button type="button" data-l="en" aria-label="English">EN</button>
+<button type="button" data-l="ar" aria-label="العربية">عربي</button>
+</div>
+<div class="auth-slot">
+<span class="auth-user" id="authUser" style="display:none"></span>
+<button type="button" class="authb" id="authBtn">Sign in</button>
+</div>
+</div>
+<nav id="nav">
+<a href="#home" data-t="home">Home</a>
+<a href="#mood" data-t="mood">Mood</a>
+<a href="#shop" data-t="shop">Shop</a>
+<a href="#workshops" data-t="workshops">Workshops</a>
+<a href="#about" data-t="about">About</a>
+<a href="#contact" data-t="contact">Contact</a>
+<a href="#reviews" data-t="reviews">Reviews</a>
+<a href="#shop" class="cartb" id="cn">Cart (0)</a>
+</nav>
+</div>
+</header>
+
+<div class="modal-bg" id="authModal" role="dialog" aria-modal="true">
+<div class="modal">
+<div class="modal-top">
+<h3 style="margin:0" id="authModalTitle">Sign in</h3>
+<button type="button" class="chip" id="closeAuthModal" aria-label="Close">✕</button>
+</div>
+<div class="modal-tabs">
+<button type="button" class="chip on" id="tabLogin">Sign in</button>
+<button type="button" class="chip" id="tabSignup">Create account</button>
+</div>
+<div class="auth-method-switch">
+<button type="button" class="chip on" id="methodEmail">Email</button>
+<button type="button" class="chip" id="methodPhone">Phone number</button>
+</div>
+<form id="authForm">
+<input type="text" id="authName" maxlength="40" placeholder="Your name">
+<input type="email" id="authEmail" required placeholder="Email address">
+<input type="text" id="authPhone" style="display:none" placeholder="Phone number (e.g. +973 3300 0000)">
+<input type="password" id="authPass" required minlength="6" placeholder="Password (min 6 characters)">
+<div class="modal-msg" id="authMsg" role="status"></div>
+<button type="submit" class="btn sm" id="authSubmit" style="width:100%">Sign in</button>
+</form>
+</div>
+</div>
+
+<div class="modal-bg" id="moodConfirmModal" role="dialog" aria-modal="true" aria-labelledby="moodPopupTitle">
+<div class="modal">
+<div class="modal-top">
+<h3 style="margin:0" id="moodPopupTitle">Mood Quiz</h3>
+<button type="button" class="chip" id="closeMoodPopup" aria-label="Close">✕</button>
+</div>
+<p class="mood-popup-desc" id="moodPopupDesc"></p>
+<div class="mood-popup-actions">
+<button type="button" class="btn alt sm" id="moodCancelBtn">Cancel</button>
+<button type="button" class="btn sm" id="moodConfirmBtn">OK</button>
+</div>
+</div>
+</div>
+
+<main>
+<section class="page" id="home">
+<div class="hero">
+<div>
+<div class="eyebrow" data-t="h_eyebrow">Selected Books · Coffee · Cakes · Cookies · Workshops</div>
+<h1 data-t="h_title">Your Mood, Your Choice.</h1>
+<p class="lead" data-t="h_lead">
+SoulTalk Books Café is located in 77 Mall, Sar, Bahrain.
+Tell us how you feel, and we’ll match you with a book,
+a drink, a dessert and a workshop.
+</p>
+<a class="btn" href="#mood" data-t="h_btn1">Discover Your Mood</a>
+<a class="btn alt" href="#shop" data-t="h_btn2">Visit the shop</a>
+</div>
+
+<div class="tiles">
+<div class="tile"><img alt="A small figure reading on a bookshelf" src="https://i.ibb.co/SwTNNvm9/IMG-1798.jpg" style="object-position:center 100%" onerror="this.remove()"></div>
+<div class="tile"><img alt="Colourful bookshelves at SoulTalk" src="https://i.ibb.co/JRfSZ0DJ/IMG-1797.jpg" style="object-position:center 33%" onerror="this.remove()"></div>
+<div class="tile"><img alt="SoulTalk storefront with a coffee cup" src="https://i.ibb.co/HDyqxz2K/IMG-1796.jpg" style="object-position:center 100%" onerror="this.remove()"></div>
+<div class="tile"><img alt="A latte on a stack of books" src="https://i.ibb.co/93f1H013/IMG-1799.jpg" style="object-position:center 100%" onerror="this.remove()"></div>
+</div>
+</div>
+
+<div class="grid g3">
+<a class="card" href="#shop" style="text-decoration:none">
+<div class="k" data-t="h_c1k">Shop</div>
+<h3 data-t="h_c1h">Books for every feeling</h3>
+<p class="note" data-t="h_c1p">Browse, search and order online.</p>
+</a>
+
+<a class="card" href="#workshops" style="text-decoration:none">
+<div class="k" data-t="h_c2k">Workshops</div>
+<h3 data-t="h_c2h">Learn, write, connect</h3>
+<p class="note" data-t="h_c2p">Join an upcoming session or book space.</p>
+</a>
+
+<a class="card" href="#about" style="text-decoration:none">
+<div class="k" data-t="h_c3k">About</div>
+<h3 data-t="h_c3h">More than a café</h3>
+<p class="note" data-t="h_c3p">77 Mall, Sar · Daily 9 AM–11 PM.</p>
+</a>
+</div>
+</section>
+
+<section class="page" id="mood">
+<div class="eyebrow" data-t="m_eyebrow">Mood finder</div>
+<h2 data-t="m_h">How are you feeling?</h2>
+<div class="steps" id="steps"></div>
+<div id="mbody"></div>
+</section>
+
+<section class="page" id="shop">
+<div class="eyebrow" data-t="s_eyebrow">Online bookstore</div>
+<h2 data-t="s_h">The SoulTalk Shelf</h2>
+<div class="tools">
+<input type="search" id="q" placeholder="Search by title, author or category" data-tp="s_ph">
+</div>
+<div class="tools" id="cats"></div>
+<div class="azwrap"><div class="k" data-t="az_label">Browse by letter</div><div class="az" id="az" dir="ltr"></div></div>
+<div class="grid g2" id="books"></div>
+<div class="cart" id="cart"></div>
+</section>
+
+<section class="page" id="workshops">
+<div class="eyebrow" data-t="w_eyebrow">Workshops &amp; events</div>
+<h2 data-t="w_h">Upcoming this season</h2>
+<div class="grid g2" id="ws"></div>
+
+<div class="create-ws" id="createWsBox">
+<div class="k" data-t="cw_k">Custom book session</div>
+<h3 style="margin:4px 0 6px" data-t="cw_title">Create your workshop</h3>
+<p class="note" data-t="cw_desc">Pick any book from the shop and host a full session around it.</p>
+<form id="createWsForm">
+<div class="form-grid">
+<input type="text" id="cwsTitle" required maxlength="80" placeholder="Workshop title (e.g. Deep Dive Reading)" data-tp="cw_name">
+<select id="cwsBook"></select>
+<input type="date" id="cwsDate" required>
+<input type="time" id="cwsTime" value="19:00" required>
+<input type="number" id="cwsSeats" min="2" max="40" value="10" placeholder="Seats">
+<input type="text" id="cwsHost" maxlength="50" placeholder="Host name (optional)" data-tp="cw_host">
+</div>
+<textarea id="cwsNote" maxlength="300" placeholder="Session agenda or discussion focus…" data-tp="cw_note"></textarea>
+<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<button type="submit" class="btn sm" data-t="cw_btn">Create workshop</button>
+<span class="note" id="cwsMsg" role="status"></span>
+</div>
+</form>
+</div>
+</section>
+
+<section class="page" id="about">
+<div class="eyebrow" data-t="a_eyebrow">About us</div>
+<h1 data-t="a_h">A place to pause, grow and belong.</h1>
+<p class="lead" data-t="a_lead">
+SoulTalk Books Café in 77 Mall, Sar, Bahrain brings together Selected Books,
+Workshops, Talks, Space Rent, Coffee, Cakes and Cookies in a calm, welcoming atmosphere.
+</p>
+
+<div class="grid g3" style="margin-top:20px">
+<div class="card">
+<h3 data-t="a1h">Coffee, Cakes &amp; Cookies</h3>
+<p class="note" data-t="a1p">Daily 9 AM–11 PM · Freshly brewed drinks and baked treats.</p>
+</div>
+
+<div class="card">
+<h3 data-t="a2h">Selected Books by Mood</h3>
+<p class="note" data-t="a2p">Arabic &amp; English titles recommended by mood, not just bestseller lists.</p>
+</div>
+
+<div class="card">
+<h3 data-t="a3h">Workshops, Talks &amp; Space Rent</h3>
+<p class="note" data-t="a3p">Community gatherings, talks and space availability at 77 Mall, Sar.</p>
+</div>
+</div>
+</section>
+
+<section class="page" id="contact">
+<div class="eyebrow" data-t="c_eyebrow">Location &amp; links</div>
+<h2 data-t="c_h">Location</h2>
+
+<div class="cols">
+<div class="card link-box">
+<div>
+<div class="k" data-t="c_box1_k">Social</div>
+<h3 style="margin:4px 0" data-t="c_box1_h">Instagram</h3>
+<p class="note" data-t="c_box1_p">@soultalkbh</p>
+</div>
+<div>
+<a class="btn sm" href="https://www.instagram.com/soultalkbh/" target="_blank" rel="noopener" data-t="c_ig_btn">Open Instagram</a>
+</div>
+</div>
+
+<div class="card link-box">
+<div>
+<div class="k" data-t="c_box2_k">Location</div>
+<h3 style="margin:4px 0" data-t="c_box2_h">Google Maps</h3>
+<p class="note" data-t="c_loc">77 Mall, Sar, Bahrain</p>
+</div>
+<div>
+<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=77+Mall+Sar+Bahrain" data-t="c_map">Open in Google Maps</a>
+</div>
+</div>
+</div>
+
+<div class="contact-below">
+<p class="note" style="margin:0" data-t="c_hours_line">Opening hours: Daily 9 AM–11 PM</p>
+<p class="note" style="margin:0" data-t="c_ws_line">Workshops &amp; events: Book clubs, reflections, talks &amp; space rent at 77 Mall, Sar.</p>
+<p class="note" style="margin:0" data-t="c_srv_line">Services: Selected Books · Coffee · Cakes · Cookies · Workshops</p>
+</div>
+</section>
+
+<section class="page" id="reviews">
+<div class="eyebrow" data-t="r_eyebrow">Reviews</div>
+<h2 data-t="r_h">What readers say</h2>
+<p class="lead" data-t="r_lead">Write your review, filter by book type, like comments or reply.</p>
+
+<div class="rv-wrap">
+<form class="card rvf" id="rvf" novalidate>
+<h3 style="margin:0 0 12px" data-t="r_write">Write a review</h3>
+<div>
+<select id="rvbook" aria-label="Book type"></select>
+</div>
+<textarea id="rvtext" rows="4" maxlength="600" data-tp="r_text" placeholder="Write your comment here…"></textarea>
+<div class="rvfoot">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<button class="btn" type="submit" data-t="r_post">Post</button>
+<span class="note" id="rvmsg" role="status"></span>
+</div>
+<span class="note" data-t="r_note">Reviews are synced with Supabase when connected.</span>
+</div>
+</form>
+
+<div class="rv-header-bar">
+<h3 id="rvcount" style="margin:0"></h3>
+<div style="flex:1;min-width:220px;max-width:340px">
+<input type="search" id="rvSearch" style="width:100%" placeholder="Search reviews by book type or title…" data-tp="r_search">
+</div>
+</div>
+
+<div class="grid" id="rvlist"></div>
+</div>
+</section>
+</main>
+
+<footer>
+<span data-t="f_1">SoulTalk Books Café · 77 Mall, Sar, Bahrain · Daily 9 AM–11 PM</span>
+<br>
+<em data-t="f_2">Your Mood, Your Choice.</em>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const SUPABASE_URL='https://htpvqvtrcceqhksekowu.supabase.co';
+const SUPABASE_KEY='sb_publishable_ABd1bTckJRQf7atin0wFAg_TBoQYzOQ';
+const $=s=>document.querySelector(s);
+
+let currentUser=null;
+let authMode='login';
+let authMethod='email';
+let pendingMoodIndex=null;
+const AUTH_STORAGE_KEY='soultalk-email-session';
+const PHONE_ACCOUNTS_KEY='soultalk-phone-accounts';
+const MY_REVIEWS_KEY='soultalk-my-review-ids';
+const MY_REPLIES_KEY='soultalk-my-reply-ids';
+
+let myReviewIds=[];
+let myReplyIds=[];
+try{
+const ids=JSON.parse(localStorage.getItem(MY_REVIEWS_KEY)||'[]');
+if(Array.isArray(ids))myReviewIds=ids;
+const rIds=JSON.parse(localStorage.getItem(MY_REPLIES_KEY)||'[]');
+if(Array.isArray(rIds))myReplyIds=rIds;
+}catch(e){}
+
+function saveMyReviewIds(){
+try{localStorage.setItem(MY_REVIEWS_KEY,JSON.stringify(myReviewIds))}catch(e){}
+}
+function saveMyReplyIds(){
+try{localStorage.setItem(MY_REPLIES_KEY,JSON.stringify(myReplyIds))}catch(e){}
+}
+
+// [0:title, 1:author, 2:cat, 3:price, 4:defaultStock, 5:isbn, 6:blurb, 7:customImg, 8:styleKey, 9:lang]
+const BOOKS=[
+['Secrets of Divine Love','A. Helwa','Spirituality',6.5,6,'9781734231205','A heartfelt journey into the love and mercy of the Divine from the SoulTalk Spirituality shelf.','','divine-love','EN'],
+['The Spiritual Brain','Andrew Newberg & Mark Robert Waldman','Mindfulness',6.0,5,'9780452296592','Explores how spiritual practice and contemplation shape the human mind and calm.','','spiritual-brain','EN'],
+['Bird Therapy','Joe Harkness','Healing',5.5,7,'9781787750005','Finding peace, focus and emotional healing through quiet birdwatching.','','bird-therapy','EN'],
+['The Midnight Train','Matt Haig','Healing',6.0,6,'9780593833377','A moving story about hope, connection and finding meaning along the way.','','midnight-train','EN'],
+['Soul Making','Olivia Cleary','Healing',5.5,5,'','Reflections on inner renewal, stillness and emotional growth on the Healing shelf.','','soul-making','EN'],
+['Circle of Days','Ken Follett','Healing',6.5,5,'9780593446041','A sweeping story of human resilience and connection from the SoulTalk shelf.','','circle-days','EN'],
+['A Beautiful Mind','Sylvia Nasar','Novels',5.5,5,'9781451628425','The inspiring biography of a brilliant mind and quiet perseverance.','','beautiful-mind','EN'],
+['The Lost Symbol','Dan Brown','Novels',5.0,6,'9780385504225','Fast-paced mystery and symbols featured on the SoulTalk shelves.','','lost-symbol','EN'],
+['Glass Sword','Victoria Aveyard','Novels',5.5,5,'9780062380913','Action, loyalty and survival in a gripping fantasy sequel.','','glass-sword','EN'],
+['Forest of Thousand Lanterns','Julie C. Dao','Novels',5.5,4,'9781984829627','A dark, enchanting retelling filled with ambition and destiny.','','thousand-lanterns','EN'],
+['The Diabetes Code','Jason Fung','Health',6.0,5,'9781771642651','Clear insights into health and daily habits from the SoulTalk shelf.','','diabetes-code','EN'],
+['How Not to Die','Michael Greger','Health',6.5,4,'9781250066114','Practical nutrition and wellness guidance for everyday living.','','how-not-to-die','EN'],
+['Cruel Crown','Victoria Aveyard','Novels',4.5,6,'9780062473066','Companion stories exploring characters and hidden moments.','','cruel-crown','EN'],
+['Red Queen','Victoria Aveyard','Novels',5.5,5,'9780062310637','A world divided by blood where courage sparks change.','','red-queen','EN'],
+['Frostblood','Elly Blake','Novels',5.0,5,'9780316393034','Fire and frost collide in an adventurous fantasy story.','','frostblood','EN'],
+['Last to Die','Tess Gerritsen','Novels',5.0,5,'9780345523310','A suspenseful thriller on the SoulTalk preloved & new shelf.','','last-to-die','EN'],
+['Spiders','Tom Clancy & Steve Pieczenik','Novels',4.5,5,'','High-stakes suspense and intrigue from the SoulTalk shelf.','','spiders','EN'],
+['The Shining','Stephen King','Novels',5.5,5,'9780307743657','An iconic psychological thriller on the SoulTalk shelf.','','the-shining','EN'],
+['The Lord of the Rings','J.R.R. Tolkien','Novels',6.5,4,'9780544003415','A timeless journey of fellowship, courage and hope.','','lotr','EN'],
+['Angels & Demons','Dan Brown','Novels',5.0,6,'9780743493468','A gripping mystery race across historic landmarks.','','angels-demons','EN'],
+['The Infinite Sea','Rick Yancey','Novels',5.5,5,'9780142425848','Survival, trust and hope across dark days.','','infinite-sea','EN'],
+['مباريات الجوع','سوزان كولينز','Novels',5.5,5,'','رواية مشوّقة عن الشجاعة والبقاء ضمن كتب المطالعة في سول توك.','','hunger-ar','AR'],
+['رسائل العقل الخفية','د. إبراهيم الفقي','Mindfulness',5.0,6,'','تأملات في الوعي والهدوء الداخلي على رفوف سول توك.','','hidden-mind-ar','AR'],
+['Matched','Ally Condie','Novels',5.0,5,'9780142419779','A society that chooses everything for you until one choice changes all.','','matched','EN'],
+['Crossed','Ally Condie','Novels',5.0,5,'9780142421710','Searching across canyons and borders for freedom and connection.','','crossed','EN'],
+['Reached','Ally Condie','Novels',5.0,5,'9780142426463','The final chapter of courage, rebellion and hope in the trilogy.','','reached','EN'],
+['Mindfulness','Mark Williams & Danny Penman','Mindfulness',5.5,6,'9781609618957','A practical guide to finding peace in a frantic world.','','mindfulness','EN'],
+['The Mindful Kitchen','Heather Thomas','Mindfulness',5.0,4,'9781782406440','Slow, nourishing recipes and mindful living from the SoulTalk shelf.','','mindful-kitchen','EN'],
+['Self-Love: A Gift to Yourself','SoulTalk Curated','Healing',5.0,6,'','Gentle reminders and reflections on self-worth and inner peace.','','self-love','EN'],
+['Sharing the Darkness','Sheila Cassidy','Healing',5.0,4,'9780232517897','Compassionate reflections on empathy, presence and accompaniment.','','sharing-darkness','EN'],
+['You Are The One And Only','SoulTalk Local Authors','Healing',5.5,5,'','Inspiring reflections featured on the SoulTalk Local Authors shelf.','','one-and-only','EN'],
+['The Path to Healing Journal','SoulTalk Local Authors','Healing',5.5,6,'','A guided reflection journal for emotional clarity and healing.','','healing-journal','EN'],
+['Quantum Physics for Babies','Chris Ferrie','Kids',4.5,6,'9781492656227','Simple, colourful introduction to big science ideas for little readers.','','quantum-babies','EN'],
+['ALLAH Loves You','Omar Suleiman','Kids',5.0,6,'','A warm children’s book about faith, kindness and gratitude.','','allah-loves-you','EN'],
+['Everless','Sara Holland','Novels',5.5,4,'9780062653666','A richly imagined fantasy where time itself is currency.','','everless','EN'],
+['The Street Lawyer','John Grisham','Novels',4.5,5,'9780385339094','A fast-moving legal drama about conscience and justice.','','street-lawyer','EN'],
+['Vendetta','Marie Corelli','Novels',4.5,4,'','A classic tale of passion, betrayal and dramatic twists.','','vendetta','EN'],
+['Master of the Game','Sidney Sheldon','Novels',4.5,5,'9780446355452','Generations of ambition, power and family secrets.','','master-game','EN'],
+['City of Heavenly Fire','Cassandra Clare','Novels',6.0,4,'9781442416864','An epic fantasy finale filled with loyalty and sacrifice.','','heavenly-fire','EN'],
+['Medical Medium','Anthony William','Health',6.0,4,'9781401948290','Insights into healing foods and holistic well-being.','','medical-medium','EN'],
+['Kids Beyond Limits','Anat Baniel','Health',5.5,4,'9780399537363','Awakening potential and joyful learning for every child.','','kids-beyond-limits','EN'],
+['What to Do About Your Brain-Injured Child','Glenn Doman','Health',5.5,4,'9780757001864','Dedicated guidance for parents supporting child development.','','brain-injured-child','EN'],
+['How to Multiply Your Baby’s Intelligence','Glenn Doman','Health',5.5,4,'9780757001833','Gentle, joyful early learning activities for young minds.','','multiply-intelligence','EN'],
+['You Can Heal Your Life','Louise Hay','Healing',5.5,6,'9780937611012','A classic guide to positive thought patterns and inner healing.','','heal-your-life','EN'],
+['The Two Hands of God','Alan Watts','Spirituality',5.5,4,'9781577311676','Philosophical reflections on unity, myths and balance.','','two-hands-god','EN'],
+['Are You Mad at Me?','Meg Josephson','Mindfulness',5.5,5,'','Understanding people-pleasing and finding calm self-trust.','','are-you-mad','EN'],
+['The Power of Regret','Daniel H. Pink','Mindfulness',6.0,5,'9780735210653','How looking backward honestly helps us move forward wiser.','','power-of-regret','EN'],
+['Less Is More','Jason Hickel','Mindfulness',5.5,4,'9781786091215','Thought-provoking ideas on sustainability, balance and well-being.','','less-is-more','EN'],
+['الهوى','مؤلفون محليون','Healing',5.0,6,'','تأملات وجدانية دافئة من ركن المؤلفين المحليين في سول توك.','','al-hawa-ar','AR'],
+['النساء والحب','نوال السعداوي','Healing',5.0,4,'','قراءة فكرية وإنسانية في العلاقات والمشاعر.','','women-love-ar','AR'],
+['معجزات العصر الحديث','مختارات سول توك','Mindfulness',5.0,5,'','تأملات في العلم والإنسان والعصر الحديث على رفوف سول توك.','','modern-miracles-ar','AR'],
+['التداوي بالقرآن','مختارات سول توك','Spirituality',5.5,6,'','سكينة الروح والشفاء بالذكر والتدبر من رف الروحانيات.','','quran-healing-ar','AR'],
+['رسائل من الصحابة','أدهم شرقاوي','Spirituality',5.5,6,'','مواقف وعبر ملهمة تلامس القلب وتبعث الطمأنينة.','','sahaba-letters-ar','AR'],
+['أنتيخريستوس','أحمد خالد مصطفى','Novels',6.0,5,'','رواية تاريخية مشوّقة تمزج الوقائع بالخيال بأسلوب آسر.','','antichristos-ar','AR'],
+['في قلبي أنثى عبرية','خولة حمدي','Novels',6.0,6,'','رواية إنسانية مؤثرة عن الإيمان والهوية والمحبة.','','hebrew-female-ar','AR']
+];
+
+const EXTRA_ITEMS=[
+{id:'extra-drink-vanilla',name:'Vanilla Latte',nameAr:'لاتيه فانيلا',price:1.8,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-matcha',name:'Iced Strawberry Matcha',nameAr:'ماتشا الفراولة المثلجة',price:2.2,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-choco',name:'Hot Chocolate',nameAr:'شوكولاتة ساخنة',price:1.9,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-mocha',name:'Iced Caramel Mocha',nameAr:'موكا كراميل مثلجة',price:2.2,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-tea',name:'Chamomile Honey Tea',nameAr:'شاي البابونج بالعسل',price:1.6,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-lemon',name:'Iced Lavender Lemonade',nameAr:'ليمونادة اللافندر المثلجة',price:2.0,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-saffron',name:'Saffron Milk Tea',nameAr:'شاي حليب بالزعفران',price:1.8,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-peach',name:'Iced Peach Tea',nameAr:'شاي الخوخ المثلج',price:2.0,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-esp',name:'Double Espresso',nameAr:'دبل إسبريسو',price:1.6,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-spanish',name:'Iced Spanish Latte',nameAr:'سبانش لاتيه مثلج',price:2.3,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-karak',name:'Karak Chai',nameAr:'شاي كرك',price:1.5,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-cin',name:'Iced Cinnamon Latte',nameAr:'لاتيه القرفة المثلج',price:2.2,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-card',name:'Cardamom Coffee',nameAr:'قهوة بالهيل',price:1.8,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-cold',name:'Iced Orange Cold Brew',nameAr:'كولد برو بالبرتقال المثلج',price:2.3,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-flat',name:'Flat White',nameAr:'فلات وايت',price:1.9,cat:'Drink',catAr:'مشروب'},
+{id:'extra-drink-pist',name:'Iced Pistachio Latte',nameAr:'لاتيه الفستق المثلج',price:2.4,cat:'Drink',catAr:'مشروب'},
+{id:'extra-dess-cookie',name:'Cookie',nameAr:'كوكيز',price:1.5,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-cake',name:'Strawberry Cheesecake',nameAr:'تشيز كيك الفراولة',price:2.8,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-brownie',name:'Brownie',nameAr:'براوني',price:1.8,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-datepud',name:'Warm Date Pudding',nameAr:'بودينغ التمر الدافئ',price:2.8,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-biscotti',name:'Almond Biscotti',nameAr:'بسكويت اللوز',price:1.4,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-tart',name:'Lemon Tart',nameAr:'تارت الليمون',price:2.6,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-mad',name:'Madeleines',nameAr:'مادلين',price:1.6,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-rose',name:'Rose Cake Slice',nameAr:'شريحة كيكة الورد',price:2.8,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-prot',name:'Protein Bar',nameAr:'لوح البروتين',price:1.4,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-carrot',name:'Carrot Cake',nameAr:'كيكة الجزر',price:2.8,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-datecookie',name:'Date Cookie',nameAr:'كوكيز التمر',price:1.5,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-toffee',name:'Sticky Toffee Pudding',nameAr:'بودينغ التوفي اللزج',price:2.8,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-pistcookie',name:'Pistachio Cookie',nameAr:'كوكيز الفستق',price:1.6,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-baklava',name:'Baklava Cheesecake',nameAr:'تشيز كيك البقلاوة',price:2.9,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-short',name:'Shortbread',nameAr:'شورت بريد',price:1.4,cat:'Dessert',catAr:'حلوى'},
+{id:'extra-dess-tir',name:'Tiramisu',nameAr:'تيراميسو',price:2.9,cat:'Dessert',catAr:'حلوى'}
+];
+
+const BOOKS_AR=[
+['أسرار الحب الإلهي (Secrets of Divine Love)','أ. حلوة','روحانيات','رحلة قلبية عميقة في الرحمة والمحبة الإلهية من رف الروحانيات في سول توك.'],
+['العقل الروحي (The Spiritual Brain)','أندرو نيوبيرغ ومارك روبرت والدمان','الذهن والهدوء','يستكشف كيف تصقل الممارسات التأملية والروحانية العقل وتمنحه السكينة.'],
+['علاج الطيور (Bird Therapy)','جو هاركنيس','التعافي والسكينة','إيجاد الطمأنينة والتركيز والشفاء العاطفي من خلال مراقبة الطيور بهدوء.'],
+['قطار منتصف الليل (The Midnight Train)','مات هيغ','التعافي والسكينة','قصة مؤثرة عن الأمل والتواصل واكتشاف المعنى على الطريق.'],
+['صناعة الروح (Soul Making)','أوليفيا كليري','التعافي والسكينة','تأملات حول التجدد الداخلي والسكون والنمو العاطفي من رف التعافي.'],
+['دائرة الأيام (Circle of Days)','كين فوليت','التعافي والسكينة','حكاية غنية عن الصمود الإنساني والروابط من رفوف سول توك.'],
+['عقل جميل (A Beautiful Mind)','سيلفيا نصار','روايات','سيرة ملهمة عن الذكاء والمثابرة الهادئة من رفوف سول توك.'],
+['الرمز المفقود (The Lost Symbol)','دان براون','روايات','غموض وتشويق سريع الإيقاع ضمن كتب سول توك.'],
+['السيف الزجاجي (Glass Sword)','فيكتوريا أفيارد','روايات','مغامرة وولاء وبقاء في جزء فانتازي مشوّق.'],
+['غابة الألف فانوس (Forest of Thousand Lanterns)','جولي سي داو','روايات','حكاية فانتازيا آسرة مليئة بالطموح والمصير.'],
+['شفرة السكري (The Diabetes Code)','جايسون فانغ','الصحة','رؤى واضحة حول الصحة والعادات اليومية من رفوف سول توك.'],
+['كيف لا تموت (How Not to Die)','مايكل غريغر','الصحة','إرشادات عملية للتغذية والعافية في الحياة اليومية.'],
+['التاج القاسي (Cruel Crown)','فيكتوريا أفيارد','روايات','قصص مرافقة تستكشف الشخصيات ولحظات خفية.'],
+['الملكة الحمراء (Red Queen)','فيكتوريا أفيارد','روايات','عالم منقسم تشعل فيه الشجاعة شرارة التغيير.'],
+['دم الصقيع (Frostblood)','إيلي بليك','روايات','النار والصقيع يتلاقيان في مغامرة فانتازيا شيّقة.'],
+['آخر من يموت (Last to Die)','تيس غيريتسن','روايات','رواية تشويق وإثارة من رف الكتب المختارة في سول توك.'],
+['العناكب (Spiders)','توم كلانسي وستيف بيتشينيك','روايات','إثارة وتشويق عالي الوتيرة من رفوف سول توك.'],
+['البريق (The Shining)','ستيفن كينغ','روايات','إثارة نفسية كلاسيكية على رفوف سول توك.'],
+['سيد الخواتم (The Lord of the Rings)','ج. ر. ر. تولكين','روايات','رحلة خالدة عن الرفقة والشجاعة والأمل.'],
+['ملائكة وشياطين (Angels & Demons)','دان براون','روايات','مطاردة وغموض مشوّق بين معالم تاريخية.'],
+['البحر اللانهائي (The Infinite Sea)','ريك يانسي','روايات','استمرار قصة النجاة والثقة والأمل في الأيام الصعبة.'],
+['مباريات الجوع','سوزان كولينز','روايات','رواية مشوّقة عن الشجاعة والبقاء ضمن كتب المطالعة في سول توك.'],
+['رسائل العقل الخفية','د. إبراهيم الفقي','الذهن والهدوء','تأملات في الوعي والهدوء الداخلي على رفوف سول توك.'],
+['مُطابَق (Matched)','آلي كوندي','روايات','مجتمع يختار لك كل شيء حتى يغيّر اختيار واحد كل المسار.'],
+['عبر الحدود (Crossed)','آلي كوندي','روايات','رحلة بحث عبر الوديان والحدود عن الحرية والانتماء.'],
+['الوصول (Reached)','آلي كوندي','روايات','الفصل الأخير من الشجاعة والأمل في الثلاثية الشهيرة.'],
+['اليقظة الذهنية (Mindfulness)','مارك ويليامز وداني بنمان','الذهن والهدوء','دليل عملي لإيجاد السلام الداخلي في عالم مزدحم.'],
+['المطبخ الواعي (The Mindful Kitchen)','هيذر توماس','الذهن والهدوء','وصفات مغذية وهادئة للعيش بوعي من رفوف سول توك.'],
+['حب الذات: هدية لنفسك (Self-Love)','مختارات سول توك','التعافي والسكينة','تأملات لطيفة حول تقدير الذات والسكينة الداخلية.'],
+['مشاركة العتمة (Sharing the Darkness)','شيلا كاسيدي','التعافي والسكينة','تأملات إنسانية في التعاطف والحضور ومساندة الآخرين.'],
+['أنت الوحيد والفريد (You Are The One And Only)','مؤلفون محليون','التعافي والسكينة','تأملات ملهمة من ركن المؤلفين المحليين في سول توك.'],
+['مفكرة طريق التعافي (The Path to Healing Journal)','مؤلفون محليون','التعافي والسكينة','دفتر تأملات موجّهة لصفاء المشاعر والتعافي.'],
+['فيزياء الكم للأطفال (Quantum Physics for Babies)','كريس فيري','كتب الأطفال','مقدمة مبسّطة وملوّنة للأفكار العلمية الكبيرة للقراء الصغار.'],
+['الله يحبك (ALLAH Loves You)','عمر سليمان','كتب الأطفال','كتاب دافئ للأطفال عن المحبة واللطف والامتنان.'],
+['بلا نهاية (Everless)','سارة هولاند','روايات','عالم فانتازي غني يُقاس فيه الوقت كعملة ثمينة.'],
+['محامي الشارع (The Street Lawyer)','جون غريشام','روايات','دراما قانونية سريعة الإيقاع عن الضمير والعدالة.'],
+['ثأر (Vendetta)','ماري كوريلي','روايات','حكاية كلاسيكية مليئة بالمشاعر والتحولات الدرامية.'],
+['سيد اللعبة (Master of the Game)','سيدني شيلدون','روايات','أجيال من الطموح والنفوذ والأسرار العائلية.'],
+['مدينة النار السماوية (City of Heavenly Fire)','كاساندرا كلير','روايات','نهاية ملحمية مليئة بالولاء والتضحية.'],
+['الوسيط الطبي (Medical Medium)','أنتوني ويليام','الصحة','رؤى حول الأغذية الداعمة للصحة والعافية الشاملة.'],
+['أطفال بلا حدود (Kids Beyond Limits)','أنات بانييل','الصحة','إيقاظ القدرات والتعلم الممتع لكل طفل.'],
+['ماذا تفعل لطفلك المصاب دماغياً (Brain-Injured Child)','غلين دومان','الصحة','دليل داعم للوالدين في رعاية نمو الطفل وتطوره.'],
+['كيف تضاعف ذكاء طفلك (Multiply Your Baby’s Intelligence)','غلين دومان','الصحة','أنشطة تعلم مبكرة لطيفة وممتعة للعقول الصغيرة.'],
+['تستطيع شفاء حياتك (You Can Heal Your Life)','لويز هاي','التعافي والسكينة','كتاب كلاسيكي في الأفكار الإيجابية والتعافي الداخلي.'],
+['يدا الله (The Two Hands of God)','آلان واتس','روحانيات','تأملات فلسفية في الوحدة والتوازن والحكمة.'],
+['هل أنت غاضب مني؟ (Are You Mad at Me?)','ميغ جوزيفسون','الذهن والهدوء','فهم إرضاء الآخرين وبناء الثقة الهادئة بالنفس.'],
+['قوة الندم (The Power of Regret)','دانيال بينك','الذهن والهدوء','كيف يساعدنا النظر بصدق إلى تجاربنا على التقدم بحكمة.'],
+['الأقل هو الأكثر (Less Is More)','جيسون هيكل','الذهن والهدوء','أفكار ملهمة حول التوازن والاستدامة وجودة الحياة.'],
+['الهوى','مؤلفون محليون','التعافي والسكينة','تأملات وجدانية دافئة من ركن المؤلفين المحليين في سول توك.'],
+['النساء والحب','نوال السعداوي','التعافي والسكينة','قراءة فكرية وإنسانية في العلاقات والمشاعر.'],
+['معجزات العصر الحديث','مختارات سول توك','الذهن والهدوء','تأملات في العلم والإنسان والعصر الحديث على رفوف سول توك.'],
+['التداوي بالقرآن','مختارات سول توك','روحانيات','سكينة الروح والشفاء بالذكر والتدبر من رف الروحانيات.'],
+['رسائل من الصحابة','أدهم شرقاوي','روحانيات','مواقف وعبر ملهمة تلامس القلب وتبعث الطمأنينة.'],
+['أنتيخريستوس','أحمد خالد مصطفى','روايات','رواية تاريخية مشوّقة تمزج الوقائع بالخيال بأسلوب آسر.'],
+['في قلبي أنثى عبرية','خولة حمدي','روايات','رواية إنسانية مؤثرة عن الإيمان والهوية والمحبة.']
+];
+
+const CAT_AR={'Spirituality':'روحانيات','Mindfulness':'الذهن والهدوء','Healing':'التعافي والسكينة','Novels':'روايات','Health':'الصحة','Kids':'كتب الأطفال'};
+
+const WS=[
+{id:'ws-1',title:'Book Club · Secrets of Divine Love',titleAr:'نادي الكتاب · أسرار الحب الإلهي',desc:'Discuss inner peace, grace and reflections around Secrets of Divine Love.',descAr:'حلقات نقاش حول الطمأنينة والرحمة والتأمل حول كتاب أسرار الحب الإلهي.',date:'2027-04-10',time:'7:00 PM',price:3,seats:12,icon:'📚',bookIndex:0},
+{id:'ws-2',title:'Book Club · The Midnight Train',titleAr:'نادي الكتاب · قطار منتصف الليل',desc:'A guided circle exploring hope, healing and choices in The Midnight Train.',descAr:'حلقات نقاش موجّهة حول الأمل والتعافي والاختيارات في قطار منتصف الليل.',date:'2027-04-17',time:'5:00 PM',price:0,seats:16,icon:'🕯️',bookIndex:3},
+{id:'ws-3',title:'Reflections Session · Bird Therapy',titleAr:'جلسة تأمل · علاج الطيور',desc:'Quiet reflection and conversation on calm, nature and mindful living.',descAr:'تأمل وحوار هادئ حول السكون والطبيعة والعيش بوعي.',date:'2027-04-24',time:'6:30 PM',price:2,seats:14,icon:'✍️',bookIndex:2},
+{id:'ws-4',title:'Space & Talk Session · 77 Mall, Sar',titleAr:'جلسة حوار ومساحة · 77 مول، سار',desc:'Community talk and space rent inquiry at SoulTalk Books Café.',descAr:'جلسة حوار مجتمعية وحجز مساحة في مقهى سول توك للكتب.',date:'2027-05-03',time:'4:00 PM',price:4,seats:10,icon:'🏛️',bookIndex:1}
+];
+
+const MOODS=[
+['Happy','😊','Keep the sparkle going.',6,'Light, witty and warm, it keeps your good mood company.',[['Vanilla Latte',1.8],['Iced Strawberry Matcha',2.2]],[['Cookie',1.5],['Strawberry Cheesecake',2.8]],[0,1]],
+['Sad','🌧️','Be gentle with yourself.',3,'A moving story about hope, connection and finding meaning.',[['Hot Chocolate',1.9],['Iced Caramel Mocha',2.2]],[['Brownie',1.8],['Warm Date Pudding',2.8]],[2,1]],
+['Stressed','🌿','Take a deep breath.',2,'A calm read on finding peace, focus and gentle healing.',[['Chamomile Honey Tea',1.6],['Iced Lavender Lemonade',2.0]],[['Almond Biscotti',1.4],['Lemon Tart',2.6]],[2,0]],
+['Relaxed','🛋️','Stay in the calm.',1,'Explores how quiet contemplation shapes calm and clarity.',[['Saffron Milk Tea',1.8],['Iced Peach Tea',2.0]],[['Madeleines',1.6],['Rose Cake Slice',2.8]],[2,1]],
+['Motivated','⚡','Let’s use that energy.',11,'Practical insights on health and daily habits to build momentum.',[['Double Espresso',1.6],['Iced Spanish Latte',2.3]],[['Protein Bar',1.4],['Carrot Cake',2.8]],[3,1]],
+['Lonely','🤍','You’re not alone here.',4,'Reflections on inner renewal, stillness and emotional connection.',[['Karak Chai',1.5],['Iced Cinnamon Latte',2.2]],[['Date Cookie',1.5],['Sticky Toffee Pudding',2.8]],[1,1]],
+['Curious','🔍','Follow the question.',7,'Fast-paced mystery and symbols from the SoulTalk shelf.',[['Cardamom Coffee',1.8],['Iced Orange Cold Brew',2.3]],[['Pistachio Cookie',1.6],['Baklava Cheesecake',2.9]],[3,0]],
+['Looking for inspiration','✨','Something new is coming.',0,'A heartfelt journey into love, mercy and quiet reflection.',[['Flat White',1.9],['Iced Pistachio Latte',2.4]],[['Shortbread',1.4],['Tiramisu',2.9]],[3,0]]
+];
+
+const PAYMENT={applePay:null,card:null,whatsapp:''};
+
+const MOODS_AR=[
+['سعيد','خلّ البهجة مستمرة.','خفيف وذكي ودافئ، يرافق مزاجك الجميل.',['لاتيه فانيلا','ماتشا الفراولة المثلجة'],['كوكيز','تشيز كيك الفراولة']],
+['حزين','كن لطيفاً مع نفسك.','قصة مؤثرة عن الأمل والتواصل واكتشاف المعنى.',['شوكولاتة ساخنة','موكا كراميل مثلجة'],['براوني','بودينغ التمر الدافئ']],
+['متوتر','خذ نفساً عميقاً.','قراءة هادئة عن الطمأنينة والتركيز والتعافي اللطيف.',['شاي البابونج بالعسل','ليمونادة اللافندر المثلجة'],['بسكويت اللوز','تارت الليمون']],
+['مرتاح','ابقَ في هذا الهدوء.','يستكشف كيف يمنح التأمل الهادئ السكينة والصفاء.',['شاي حليب بالزعفران','شاي الخوخ المثلج'],['مادلين','شريحة كيكة الورد']],
+['متحمّس','لنستثمر هذه الطاقة.','رؤى عملية حول الصحة والعادات اليومية لصناعة انطلاقة ثابتة.',['دبل إسبريسو','سبانش لاتيه مثلج'],['لوح البروتين','كيكة الجزر']],
+['وحيد','لستَ وحدك هنا.','تأملات حول التجدد الداخلي والسكون والتواصل العاطفي.',['شاي كرك','لاتيه القرفة المثلج'],['كوكيز التمر','بودينغ التوفي اللزج']],
+['فضولي','اتبع السؤال.','غموض وتشويق سريع الإيقاع ضمن كتب سول توك.',['قهوة بالهيل','كولد برو بالبرتقال المثلج'],['كوكيز الفستق','تشيز كيك البقلاوة']],
+['أبحث عن إلهام','شيء جديد في الطريق.','رحلة قلبية عميقة في المحبة والرحمة والتأمل الهادئ.',['فلات وايت','لاتيه الفستق المثلج'],['شورت بريد','تيراميسو']]
+];
+
+const Q_AR=[
+[['ما الذي يجعل قلبك خفيفاً اليوم؟',['فرحة صغيرة هادئة','موجة حماس كبيرة']],['مع من تحب أن تشارك هذه السعادة؟',['سأبقيها قريبة مني','مع كل من حولي']],['كم تريد أن يدوم هذا الشعور الجميل؟',['بقدر حلوى صغيرة','طوال العصر']],['أي قصة تناسب ابتسامتك؟',['شيء خفيف ودافئ','شيء مليء بالأمل يجعلني أتساءل']]],
+[['كيف يبدو قلبك الآن؟',['ثقيل ومتعب','مضطرب ويتوق للحركة']],['ما الذي سيساعدك أكثر اليوم؟',['مساحة لأكون مع مشاعري','شخص لطيف بجانبي']],['كم من الوقت تريد أن تمنحه لنفسك؟',['نفَس قصير ثم أعود للحياة','بقدر ما أحتاج']],['ماذا تحتاج من كتاب الآن؟',['كلمات قصيرة ولطيفة أتمسّك بها','قصة تفهم الحزن والشفاء']]],
+[['ماذا يفعل عقلك الآن؟',['يدور ومُنهَك','يركض لكنني أريد أن أعيد تركيزي']],['ما الذي يخفف حِملك؟',['الصمت ووقت للتفكير','أن أتحدث مع أحد']],['كم من الوقت تستطيع أن تمنحه لنفسك؟',['بضع دقائق لأتنفس','استراحة طويلة وبطيئة']],['ما الذي سيلطّف يومك؟',['إذن بالتمهّل دون شعور بالذنب','تأملات هادئة عن الطمأنينة']]],
+[['كيف يبدو هدوؤك اليوم؟',['عميق ونعسان','خفيف ومنتبه']],['من جزء من هذه اللحظة الهادئة؟',['أنا فقط','صديق هادئ مثلي']],['بأي بطء تريد أن تتحرك؟',['رشفة هادئة فقط','ساعات بلا أي التزام']],['ماذا تحب أن تقرأ في هذا السكون؟',['قراءة هادئة أغوص فيها','أسئلة عميقة أتأمل فيها']]],
+[['أي نوع من الطاقة يرتفع داخلك؟',['دافع ثابت ومركّز','سريع وملتهب']],['من سيساعدك على الذهاب أبعد؟',['أنا، بتركيز عميق','أناس يحلمون معي']],['كم من الوقت لديك لأهدافك؟',['جهد سريع ومكثّف','عصر كامل للبناء']],['ماذا تريد من كتاب اليوم؟',['خطوات عملية أبدأ بها الآن','قصة جريئة عن الإصغاء لنفسي']]],
+[['كيف تبدو الوحدة اليوم؟',['هادئة وناعمة','حادة ومضطربة']],['ما الذي سيدفّئ قلبك أكثر؟',['لحظة أشعر فيها بالبيت داخل نفسي','وجه ودود يشاركني الطاولة']],['كم من يومك تريد أن تقضيه هنا؟',['زيارة قصيرة','وقتاً كافياً لأشعر أنني جزء من شيء']],['ماذا تأمل أن يمنحك الكتاب؟',['قصة عن العثور على أهلي','دليل لطيف لأكون في بيتي مع نفسي']]],
+[['ماذا يطارد عقلك اليوم؟',['لغز هادئ أقلّبه ببطء','سؤال مثير يجب أن ألحق به الآن']],['كيف تحب أن تستكشف الأفكار؟',['وحدي، غارقاً في التفكير','في حوار مع الآخرين']],['إلى أي مدى تريد أن تتجول؟',['اكتشاف سريع واحد','عصر كامل من التأمل']],['أي نوع من القصص ينادي عليك؟',['«ماذا لو؟» تُذهل العقل','أسئلة كبيرة تتحول إلى مغامرة']]],
+[['كيف تشعر بحاجتك للإلهام؟',['شوق هادئ','شرارة جاهزة للاشتعال']],['أين يجدك الإلهام عادةً؟',['في صمتي','بين الحالمين الآخرين']],['كم من الوقت ستمنح أفكارك؟',['لحظة قصيرة لأدوّن شيئاً','وقتاً كافياً لتنمو']],['أي كلمات ستحرّكك؟',['حكاية تشير إلى طريقي','تأملات هادئة عن المعنى والسكينة']]]
+];
+
+const ALT_AR=[
+'سيرة ملهمة عن الذكاء والمثابرة الهادئة من رفوف سول توك.',
+'حكاية غنية عن الصمود الإنساني والروابط من رفوف سول توك.',
+'تأملات في الوعي والهدوء الداخلي على رفوف سول توك.',
+'يستكشف كيف تصقل الممارسات التأملية والروحانية العقل وتمنحه السكينة.',
+'إرشادات عملية للتغذية والعافية في الحياة اليومية.',
+'مغامرة وولاء وبقاء في جزء فانتازي مشوّق.',
+'مطاردة وغموض مشوّق بين معالم تاريخية.',
+'رحلة قلبية عميقة في المحبة والرحمة والتأمل الهادئ.'
+];
+
+const T={
+en:{
+title:'SoulTalk Books Café · 77 Mall, Sar, Bahrain',
+home:'Home',mood:'Mood',shop:'Shop',workshops:'Workshops',about:'About',contact:'Contact',reviews:'Reviews',
+cartn:n=>`Cart (${n})`,
+h_eyebrow:'Selected Books · Coffee · Cakes · Cookies · Workshops',h_title:'Your Mood, Your Choice.',
+h_lead:'SoulTalk Books Café is located in 77 Mall, Sar, Bahrain. Tell us how you feel, and we’ll match you with a book, a drink, a dessert and a workshop.',
+h_btn1:'Discover Your Mood',h_btn2:'Visit the shop',
+h_c1k:'Shop',h_c1h:'Books for every feeling',h_c1p:'Browse, search and order online.',
+h_c2k:'Workshops',h_c2h:'Learn, write, connect',h_c2p:'Join an upcoming session or book space.',
+h_c3k:'About',h_c3h:'More than a café',h_c3p:'77 Mall, Sar · Daily 9 AM–11 PM.',
+m_eyebrow:'Mood finder',m_h:'How are you feeling?',m_lead:'Pick the mood that feels closest right now.',
+mood_popup_title:m=>`Mood Quiz · ${m}`,
+mood_popup_desc:m=>`This short quiz is designed to understand your "${m}" mood and match you with a book, drink, dessert and workshop at SoulTalk. Ready to start?`,
+mood_ok:'OK',
+mood_cancel:'Cancel',
+disc_title:'15% Mood Discount Unlocked',
+disc_desc:'Applied automatically for completing the Mood Finder.',
+disc_applied:'15% Mood Discount',
+disc_remove:'Remove discount',
+disc_restore:'Apply 15% Mood Discount',
+disc_toast:'15% Mood Discount unlocked and applied!',
+s_eyebrow:'Online bookstore',s_h:'The SoulTalk Shelf',s_ph:'Search by title, author or category',
+az_label:'Browse by letter',azall:'All books',
+w_eyebrow:'Workshops & events',w_h:'Upcoming this season',
+a_eyebrow:'About us',a_h:'A place to pause, grow and belong.',
+a_lead:'SoulTalk Books Café in 77 Mall, Sar, Bahrain brings together Selected Books, Workshops, Talks, Space Rent, Coffee, Cakes and Cookies in a calm, welcoming atmosphere.',
+a1h:'Coffee, Cakes & Cookies',a1p:'Daily 9 AM–11 PM · Freshly brewed drinks and baked treats.',
+a2h:'Selected Books by Mood',a2p:'Arabic & English titles recommended by mood, not just bestseller lists.',
+a3h:'Workshops, Talks & Space Rent',a3p:'Community gatherings, talks and space availability at 77 Mall, Sar.',
+c_eyebrow:'Location & links',c_h:'Location',
+c_box1_k:'Social',c_box1_h:'Instagram',c_box1_p:'@soultalkbh',c_ig_btn:'Open Instagram',
+c_box2_k:'Location',c_box2_h:'Google Maps',c_loc:'77 Mall, Sar, Bahrain',c_map:'Open in Google Maps',
+c_hours_line:'Opening hours: Daily 9 AM–11 PM',
+c_ws_line:'Workshops & events: Book clubs, reflections, talks & space rent at 77 Mall, Sar.',
+c_srv_line:'Services: Selected Books · Coffee · Cakes · Cookies · Workshops',
+f_1:'SoulTalk Books Café · 77 Mall, Sar, Bahrain · Daily 9 AM–11 PM',f_2:'Your Mood, Your Choice.',
+qhead:(n,m)=>`Question ${n} of 4 · ${m}`,back:'← Back',
+yourpick:(e,m)=>`${e} ${m}: your SoulTalk pick`,
+book:'Book',drink:'Drink',dessert:'Dessert',workshop:'Workshop',
+add:'Add to cart',added:'Added ✓',see:'See details',again:'Try another mood',
+drink_e:'A bright, energising choice.',drink_c:'Warm and comforting.',
+dess_e:'Something to savour while you stay.',dess_q:'Perfect for a quick stop.',
+all:'All',instock:n=>`${n} left in stock`,outstock:'Out of stock',
+nobooks:'No books found. Try another search.',nobooks_l:c=>`No books start with “${c}”.`,
+incart:n=>`In cart: ${n}`,toast_add:x=>`Added to cart: ${x}`,
+yourcart:'Your cart',remove:'Remove',delete_ws:'Delete',items:'Items',subtotal:'Subtotal',total:'Total',
+empty:'Your cart is empty.',emptyp:'Add a book, drink or dessert to start your order.',
+checkout:'Checkout',gate:'Orders are saved to Supabase when placed · Cash or Instagram confirmation.',
+fulfill_title:'Order option',
+fulfill_pickup:'Pickup only (77 Mall, Sar)',
+fulfill_delivery:'Delivery (Coming Soon)',
+delivery_soon_toast:'Delivery is Coming Soon — Pickup only for now.',
+payhow:'Choose a payment method',
+pm_apple:'Apple Pay',pm_apple_d:'Pay quickly with your iPhone or Apple Watch',
+pm_cash:'Cash',pm_cash_d:'Pay in cash at the café (Pickup only)',
+pm_card:'Pay by Card',pm_card_d:'Credit or debit card',
+st_apple:'Apple Pay online gateway is not connected yet, so no card charge is taken.',
+st_card:'Card gateway is not connected yet, so no card charge is taken.',
+st_cash:'You will pay in cash for pickup at 77 Mall, Sar.',
+place:'Place order',backcart:'Back to cart',pickpay:'Please choose a payment method first.',
+order_saved:'Order saved ✓',
+cash_nowa:'Order recorded for pickup with cash payment. Message @soultalkbh on Instagram if you need quick confirmation.',
+cash_wa:'Your order message is ready in WhatsApp. Send it to the café to confirm, and pay in cash.',
+cash_wa_head:'SoulTalk order',
+free:'Free',seats:n=>`${n} seats left`,register:'Register',registered:'Registered ✓',
+pick_date:'Select date:',
+featured_book:b=>`Featured book: ${b}`,
+cw_k:'Custom book session',cw_title:'Create your workshop',
+cw_desc:'Pick any book from the shop and host a full session around it.',
+cw_name:'Workshop title (e.g. Deep Dive Reading)',
+cw_host:'Host name (optional)',cw_note:'Session agenda or discussion focus…',
+cw_btn:'Create workshop',cw_created:'Workshop created ✓',cw_err:'Please fill workshop title and date.',
+r_eyebrow:'Reviews',r_h:'What readers say',r_lead:'Write your review, filter by book type, like comments or reply.',
+r_search:'Search reviews by book type or title…',
+r_book_ph:'Select book type / title',
+r_write:'Write a review',r_text:'Write your comment here…',r_post:'Post',
+r_note:'Reviews are synced with Supabase when connected.',
+r_empty:'No matching reviews found.',r_count:n=>`Reviews (${n})`,
+r_reply:n=>n?`Reply (${n})`:'Reply',r_rtext:'Write your reply…',r_send:'Send reply',r_cancel:'Cancel',
+r_guest:'Reader',r_err:'Please write a comment first.',r_dup:'You already posted this comment.',r_ok:'Posted ✓',r_like:'Like',r_dislike:'Dislike',r_del:'Delete',r_del_ok:'Deleted ✓'
+},
+ar:{
+title:'مقهى سول توك للكتب · 77 مول، سار، البحرين',
+home:'الرئيسية',mood:'المزاج',shop:'المتجر',workshops:'الورش',about:'من نحن',contact:'تواصل معنا',reviews:'التقييمات',
+cartn:n=>`السلة (${n})`,
+h_eyebrow:'كتب مختارة · قهوة · كيك · كوكيز · ورش',h_title:'مزاجك، اختيارك.',
+h_lead:'مقهى سول توك للكتب في 77 مول، سار، البحرين. أخبرنا كيف تشعر، وسنختار لك كتاباً ومشروباً وحلوى وورشة تناسب مزاجك.',
+h_btn1:'اكتشف مزاجك',h_btn2:'زر المتجر',
+h_c1k:'المتجر',h_c1h:'كتب لكل شعور',h_c1p:'تصفّح وابحث واطلب عبر الإنترنت.',
+h_c2k:'الورش',h_c2h:'تعلّم، اكتب، تواصل',h_c2p:'انضم إلى جلسة قادمة أو احجز مساحة.',
+h_c3k:'من نحن',h_c3h:'أكثر من مقهى',h_c3p:'77 مول، سار · يومياً 9 ص – 11 م.',
+m_eyebrow:'مكتشف المزاج',m_h:'كيف تشعر؟',m_lead:'اختر المزاج الأقرب لك الآن.',
+mood_popup_title:m=>`اختبار المزاج · ${m}`,
+mood_popup_desc:m=>`هذا الاختبار مخصص لفهم مزاجك («${m}») واختيار الكتاب والمشروب والحلوى والورشة الأنسب لك في سول توك. هل أنت مستعد لبدء الأسئلة؟`,
+mood_ok:'موافق',
+mood_cancel:'إلغاء',
+disc_title:'تم فتح خصم 15% من اختبار المود',
+disc_desc:'مفعّل تلقائياً على طلباتك بعد إتمام اختبار المود.',
+disc_applied:'خصم المود (15%)',
+disc_remove:'إزالة الخصم',
+disc_restore:'تفعيل خصم 15%',
+disc_toast:'مبروك! حصلت على خصم 15% من اختبار المود.',
+s_eyebrow:'المكتبة الإلكترونية',s_h:'رفّ سول توك',s_ph:'ابحث بالعنوان أو المؤلف أو التصنيف',
+az_label:'تصفّح حسب الحرف (A–Z)',azall:'كل الكتب',
+w_eyebrow:'الورش والفعاليات',w_h:'قادم هذا الموسم',
+a_eyebrow:'من نحن',a_h:'مكان للتوقف والنمو والانتماء.',
+a_lead:'مقهى سول توك للكتب في 77 مول، سار، البحرين يجمع بين الكتب المختارة والورش والجلسات الحوارية وتأجير المساحات والقهوة والكيك والكوكيز في أجواء هادئة ومريحة.',
+a1h:'قهوة، كيك وكوكيز',a1p:'يومياً 9 ص – 11 م · مشروبات محضّرة وحلويات طازجة.',
+a2h:'كتب مختارة حسب المزاج',a2p:'عناوين عربية وإنجليزية نرشّحها حسب المزاج، لا حسب قوائم الأكثر مبيعاً.',
+a3h:'ورش، جلسات وتأجير مساحة',a3p:'لقاءات القراء، الجلسات الحوارية وتأجير المساحة في 77 مول، سار.',
+c_eyebrow:'الموقع والروابط',c_h:'الموقع',
+c_box1_k:'حسابنا',c_box1_h:'إنستغرام',c_box1_p:'@soultalkbh',c_ig_btn:'فتح إنستغرام',
+c_box2_k:'الموقع',c_box2_h:'خرائط جوجل',c_loc:'77 مول، سار، البحرين',c_map:'افتح في خرائط جوجل',
+c_hours_line:'ساعات العمل: يومياً من 9 صباحاً إلى 11 مساءً',
+c_ws_line:'الورش والفعاليات: أندية الكتب، الجلسات الحوارية وتأجير المساحات في 77 مول، سار.',
+c_srv_line:'الخدمات: كتب مختارة · قهوة · كيك · كوكيز · ورش',
+f_1:'مقهى سول توك للكتب · 77 مول، سار، البحرين · يومياً 9 ص – 11 م',f_2:'مزاجك، اختيارك.',
+qhead:(n,m)=>`السؤال ${n} من 4 · ${m}`,back:'→ رجوع',
+yourpick:(e,m)=>`${e} ${m}: اختيار سول توك لك`,
+book:'كتاب',drink:'مشروب',dessert:'حلوى',workshop:'ورشة',
+add:'أضف إلى السلة',added:'تمت الإضافة ✓',see:'عرض التفاصيل',again:'جرّب مزاجاً آخر',
+drink_e:'اختيار منعش ومليء بالطاقة.',drink_c:'دافئ ومريح.',
+dess_e:'شيء تستمتع به أثناء جلوسك.',dess_q:'مثالي لتوقف سريع.',
+all:'الكل',instock:n=>`متوفر (${n})`,outstock:'نفد من المخزون',
+nobooks:'لا توجد كتب. جرّب بحثاً آخر.',nobooks_l:c=>`لا توجد كتب تبدأ بحرف «${c}».`,
+incart:n=>`في السلة: ${n}`,toast_add:x=>`تمت الإضافة إلى السلة: ${x}`,
+yourcart:'سلتك',remove:'إزالة',delete_ws:'حذف',items:'عدد العناصر',subtotal:'المجموع الفرعي',total:'المجموع النهائي',
+empty:'سلتك فارغة.',emptyp:'أضف كتاباً أو مشروباً أو حلوى لتبدأ طلبك.',
+checkout:'إتمام الطلب',gate:'يتم حفظ الطلبات في قاعدة البيانات عند تأكيد الطلب · الدفع نقداً أو التأكيد عبر إنستغرام.',
+fulfill_title:'طريقة الطلب',
+fulfill_pickup:'الاستلام فقط (77 مول، سار)',
+fulfill_delivery:'التوصيل (Coming Soon)',
+delivery_soon_toast:'التوصيل (Coming Soon) — الطلب متاح عند الاستلام فقط حالياً.',
+payhow:'اختر طريقة الدفع',
+pm_apple:'آبل باي',pm_apple_d:'ادفع بسرعة بآيفون أو ساعة آبل',
+pm_cash:'نقداً',pm_cash_d:'ادفع نقداً عند الاستلام في المقهى',
+pm_card:'الدفع بالبطاقة',pm_card_d:'بطاقة ائتمان أو خصم',
+st_apple:'بوابة الدفع الإلكتروني لآبل باي غير مربوطة بعد، ولن يتم سحب أي مبلغ.',
+st_card:'بوابة الدفع بالبطاقة غير مربوطة بعد، ولن يتم سحب أي مبلغ.',
+st_cash:'ستدفع نقداً عند الاستلام من 77 مول، سار.',
+place:'تأكيد الطلب',backcart:'العودة إلى السلة',pickpay:'يرجى اختيار طريقة دفع أولاً.',
+order_saved:'تم حفظ الطلب ✓',
+cash_nowa:'تم تسجيل الطلب للاستلام والدفع نقداً. راسل @soultalkbh على إنستغرام إذا رغبت في التأكيد السريع.',
+cash_wa:'رسالة طلبك جاهزة في واتساب. أرسلها للمقهى لتأكيد الطلب، وادفع نقداً.',
+cash_wa_head:'طلب سول توك',
+free:'مجاني',seats:n=>`${n} مقعد متبقٍ`,register:'سجّل',registered:'تم التسجيل ✓',
+pick_date:'اختر التاريخ:',
+featured_book:b=>`الكتاب الأساسي للجلسة: ${b}`,
+cw_k:'جلسة كتاب مخصصة',cw_title:'Create your workshop',
+cw_desc:'اختر كتاباً من المتجر وأنشئ جلسة نقاش كاملة حوله.',
+cw_name:'عنوان الورشة (مثال: جلسة قراءة عميقة)',
+cw_host:'اسم المنظّم (اختياري)',cw_note:'محاور الجلسة أو أهداف النقاش…',
+cw_btn:'إنشاء الورشة',cw_created:'تم إنشاء الورشة ✓',cw_err:'يرجى إدخال عنوان الورشة والتاريخ.',
+r_eyebrow:'التقييمات',r_h:'ماذا يقول القرّاء',r_lead:'اكتب تقييمك، وصفّ حسب نوع الكتاب، أو أعجب وعلّق.',
+r_search:'ابحث في التقييمات بنوع الكتاب أو العنوان…',
+r_book_ph:'اختر نوع الكتاب أو العنوان',
+r_write:'اكتب تقييماً',r_text:'اكتب تعليقك هنا…',r_post:'نشر',
+r_note:'تتم مزامنة التقييمات مع قاعدة البيانات عند الربط.',
+r_empty:'لا توجد تقييمات مطابقة للبحث.',r_count:n=>`التقييمات (${n})`,
+r_reply:n=>n?`ردّ (${n})`:'ردّ',r_rtext:'اكتب ردّك…',r_send:'إرسال الرد',r_cancel:'إلغاء',
+r_guest:'قارئ',r_err:'اكتب تعليقك أولاً.',r_dup:'لقد نشرت هذا التعليق للتو.',r_ok:'تم النشر ✓',r_like:'أعجبني',r_dislike:'لم يعجبني',r_del:'حذف',r_del_ok:'تم الحذف ✓'
+}
+};
+
+let lang='en';
+try{lang=localStorage.getItem('soultalk-lang')==='ar'?'ar':'en'}catch(e){}
+const AR=()=>lang==='ar';
+const t=(k,...a)=>{
+const v=(T[lang][k]!==undefined?T[lang][k]:T.en[k]);
+return typeof v==='function'?v(...a):v;
+};
+const bd=n=>(AR()?'د.ب ':'BD ')+Number(n).toFixed(3);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function bkL(i){
+const b=BOOKS[i];
+if(!AR())return{title:b[0],author:b[1],cat:b[2],blurb:b[6],sub:'',lang:b[9]||'EN'};
+const a=BOOKS_AR[i];
+return{title:a[0],author:a[1],cat:a[2],blurb:a[3],sub:b[0],lang:b[9]||'AR'};
+}
+const catL=c=>AR()?(CAT_AR[c]||c):c;
+
+const savedState=(()=>{
+try{return JSON.parse(localStorage.getItem('soultalk-state')||'{}')}
+catch(e){return {}}
+})();
+
+const cart=savedState.cart||{};
+let cat='All',letter='All';
+let reg=savedState.reg||{};
+let customWs=Array.isArray(savedState.customWs)?savedState.customWs:[];
+let pay=savedState.pay||'';
+let fulfill='pickup';
+let moodDiscountUnlocked=Boolean(savedState.moodDiscountUnlocked);
+let moodDiscountActive=savedState.moodDiscountActive!==undefined?Boolean(savedState.moodDiscountActive):moodDiscountUnlocked;
+let coOpen=false,cartMsg='';
+
+function saveState(){
+try{
+localStorage.setItem('soultalk-state',JSON.stringify({
+cart,
+reg,
+customWs,
+pay,
+fulfill:'pickup',
+moodDiscountUnlocked,
+moodDiscountActive
+}));
+}catch(e){}
+}
+
+function getStock(i){
+const base=BOOKS[i][4];
+const inCart=Number(cart[i]||0);
+return Math.max(0,base-inCart);
+}
+
+const COVER_PALETTES={
+'divine-love':['#2f6f73','#f4ece1','#d7a84e','DIVINE LOVE'],
+'spiritual-brain':['#234766','#e8f1f8','#7ab2d3','SPIRITUAL BRAIN'],
+'bird-therapy':['#d99b16','#fff8dc','#244233','BIRD THERAPY'],
+'midnight-train':['#1c1938','#f3a683','#786fa6','MIDNIGHT TRAIN'],
+'soul-making':['#3b5949','#f6f0e2','#c7b28a','SOUL MAKING'],
+'circle-days':['#7c2d26','#f7ebe6','#d98a6c','CIRCLE OF DAYS'],
+'beautiful-mind':['#2a4d69','#eef5fa','#63ace5','A BEAUTIFUL MIND'],
+'lost-symbol':['#1f2933','#e4e7eb','#8d99ae','LOST SYMBOL'],
+'glass-sword':['#1b4965','#e6f4f9','#5fa8d3','GLASS SWORD'],
+'thousand-lanterns':['#591c2b','#fce8ec','#e07a5f','THOUSAND LANTERNS'],
+'diabetes-code':['#1f5e7a','#e6f3f8','#4ea8de','DIABETES CODE'],
+'how-not-to-die':['#2d6a4f','#edf7f1','#74c69d','HOW NOT TO DIE'],
+'cruel-crown':['#6d213c','#fae8ef','#d88ca8','CRUEL CROWN'],
+'red-queen':['#8b1e24','#fdecec','#e05a47','RED QUEEN'],
+'frostblood':['#2b5876','#eaf6fc','#7ec8e3','FROSTBLOOD'],
+'last-to-die':['#2c221e','#f2e8df','#b08968','LAST TO DIE'],
+'spiders':['#c85a17','#fff0e3','#f4a261','SPIDERS'],
+'the-shining':['#7f1d1d','#fef2f2','#f87171','THE SHINING'],
+'lotr':['#283618','#fefae0','#dda15e','LOTR'],
+'angels-demons':['#3d2c2e','#f7efe8','#c9ada7','ANGELS & DEMONS'],
+'infinite-sea':['#1d3557','#f1faee','#457b9d','INFINITE SEA'],
+'hunger-ar':['#6b2737','#fff1f3','#e07a5f','مباريات الجوع'],
+'hidden-mind-ar':['#1e4d40','#eef8f5','#6ab59f','العقل الخفي'],
+'matched':['#2f6d5d','#eef9f5','#74c69d','MATCHED'],
+'crossed':['#274c77','#edf4fb','#6096ba','CROSSED'],
+'reached':['#9e2a2b','#fff1f0','#e09f3e','REACHED'],
+'mindfulness':['#2a6f68','#eef9f7','#83c5be','MINDFULNESS'],
+'mindful-kitchen':['#6b705c','#f8f7f2','#cb997e','MINDFUL KITCHEN'],
+'self-love':['#1d3557','#f1faee','#a8dadc','SELF-LOVE'],
+'sharing-darkness':['#4a4e69','#f2e9e4','#c9ada7','SHARING DARKNESS'],
+'one-and-only':['#22223b','#f8f9fa','#f2cc8f','ONE & ONLY'],
+'healing-journal':['#7f5539','#fdf8f5','#ddb892','HEALING JOURNAL'],
+'quantum-babies':['#e09f3e','#fffbe6','#335c67','QUANTUM BABIES'],
+'allah-loves-you':['#3d405b','#f4f1de','#e07a5f','ALLAH LOVES YOU'],
+'everless':['#582f0e','#faf3eb','#d4a373','EVERLESS'],
+'street-lawyer':['#2b2d42','#edf2f4','#8d99ae','STREET LAWYER'],
+'vendetta':['#590d22','#fff0f3','#ff758f','VENDETTA'],
+'master-game':['#3a0ca3','#f3f0ff','#b5179e','MASTER OF GAME'],
+'heavenly-fire':['#370617','#fff3e6','#f48c06','HEAVENLY FIRE'],
+'medical-medium':['#1b4332','#edf7f1','#52b788','MEDICAL MEDIUM'],
+'kids-beyond-limits':['#006d77','#edf6f9','#83c5be','BEYOND LIMITS'],
+'brain-injured-child':['#355070','#f4f6fa','#b56576','CHILD CARE'],
+'multiply-intelligence':['#457b9d','#f1faee','#a8dadc','EARLY MINDS'],
+'heal-your-life':['#6a4c93','#f8f5fc','#ffca3a','HEAL YOUR LIFE'],
+'two-hands-god':['#9b2226','#fff8f0','#ee9b00','TWO HANDS'],
+'are-you-mad':['#bc6c25','#fefae0','#dda15e','ARE YOU MAD?'],
+'power-of-regret':['#264653','#f1faee','#2a9d8f','POWER OF REGRET'],
+'less-is-more':['#386641','#f2f8f3','#a7c957','LESS IS MORE'],
+'al-hawa-ar':['#9e2a2b','#fff0f3','#f28482','الهوى'],
+'women-love-ar':['#6d2e46','#fdf4f6','#d5b9b2','النساء والحب'],
+'modern-miracles-ar':['#1d4e89','#eef6fc','#7dcfb6','معجزات العصر'],
+'quran-healing-ar':['#1b4332','#f4f9f4','#d4a373','التداوي بالقرآن'],
+'sahaba-letters-ar':['#5f4b32','#faf6f0','#d4a373','رسائل الصحابة'],
+'antichristos-ar':['#370617','#fdf2f2','#d00000','أنتيخريستوس'],
+'hebrew-female-ar':['#2b5876','#f0f7fb','#90e0ef','أنثى عبرية']
+};
+
+function styledBookSvg(styleKey){
+const p=COVER_PALETTES[styleKey]||['#1f3a2e','#f5efe0','#9db08a','SOULTALK'];
+return `<svg class="art-cov" viewBox="0 0 100 145" preserveAspectRatio="none" aria-hidden="true">
+<rect width="100" height="145" fill="${p[0]}"/>
+<rect x="8" y="8" width="84" height="129" rx="4" fill="none" stroke="${p[2]}" stroke-width="1.5"/>
+<circle cx="50" cy="48" r="18" fill="${p[1]}" opacity="0.18"/>
+<rect x="18" y="76" width="64" height="2" rx="1" fill="${p[2]}"/>
+<text x="50" y="96" text-anchor="middle" fill="${p[1]}" font-size="7.2" font-family="sans-serif" font-weight="700">${p[3]}</text>
+</svg>`;
+}
+
+function cover(i){
+const b=BOOKS[i];
+const src=b[7]||(b[5]?`https://covers.openlibrary.org/b/isbn/${b[5]}-M.jpg?default=false`:'');
+const art=styledBookSvg(b[8]||'');
+const showLabel=!b[8];
+return `<div class="cover ${i%2?'s':''}">${art}${showLabel?`<span class="cov-txt">${esc(b[0])}</span>`:''}${src?`<img class="real-cov" alt="Cover of ${esc(b[0])}" loading="lazy" src="${esc(src)}" onerror="this.remove()">`:''}</div>`;
+}
+
+let toastTimer;
+function toast(msg){
+const el=$('#toast');
+el.textContent=msg;
+el.classList.add('on');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>el.classList.remove('on'),2000);
+}
+
+function route(){
+const h=(location.hash||'#home').slice(1);
+const id=document.getElementById(h)&&document.getElementById(h).classList.contains('page')?h:'home';
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+document.querySelectorAll('#nav a:not(.cartb)').forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
+window.scrollTo(0,0);
+}
+
+window.addEventListener('hashchange',route);
+
+let st={s:0,m:null,a:[]};
+const Q=[
+[['What is making your heart feel light today?',['A small, quiet joy','A big burst of excitement']],['Who would you love to share this happiness with?',['I’ll keep it close to myself','Everyone around me']],['How long do you want this good feeling to last?',['Just long enough for a little treat','The whole afternoon']],['What kind of story matches your smile?',['Something light and warm','Something hopeful that makes me wonder']]],
+[['What does your heart feel like right now?',['Heavy and tired','Restless and aching to move']],['What would help you most today?',['Space to be with my feelings','A gentle person beside me']],['How much time do you want to give yourself?',['A short breath, then back to life','As long as I need']],['What do you need from a book right now?',['Short, kind words to hold on to','A story that understands grief and healing']]],
+[['What is your mind doing right now?',['Spinning and exhausted','Racing, but I want to refocus']],['What would ease your load?',['Silence and time to think','Talking it out with someone']],['How much time can you give to yourself?',['A few minutes to breathe','A long, slow break']],['What would soften today for you?',['Permission to slow down without guilt','Gentle calm and focus']]],
+[['How does your calm feel today?',['Deep and sleepy','Light and awake']],['Who is part of this peaceful moment?',['Only me','A friend who is calm too']],['How slowly do you want to move?',['Just a quiet sip','Hours with nothing to do']],['What would you like to read in this stillness?',['Contemplation and inner calm','Big questions to wonder about']]],
+[['What kind of energy is rising in you?',['Steady, focused drive','Fast and fiery']],['Who would help you go further?',['Myself, in deep focus','People who dream with me']],['How much time do you have for your goals?',['A quick burst of effort','A full afternoon to build']],['What do you want from a book today?',['Practical habits to start now','A bold story about courage']]],
+[['How does the loneliness feel today?',['Quiet and soft','Sharp and restless']],['What would warm your heart most?',['A moment to feel at home within myself','A kind face to share the table']],['How much of your day do you want to spend here?',['A short visit','Long enough to feel part of something']],['What do you hope a book gives you?',['A story about finding connection','A gentle guide to inner renewal']]],
+[['What is your mind chasing today?',['A quiet mystery I turn over slowly','A thrilling question I must chase now']],['How do you like to explore ideas?',['Alone, deep in thought','In conversation with others']],['How far do you want to wander?',['One quick discovery','A whole afternoon of wondering']],['What kind of story calls to you?',['A gripping mystery','Big questions turned into an adventure']]],
+[['How does your need for inspiration feel?',['A quiet longing','A spark ready to ignite']],['Where does inspiration usually find you?',['In my own silence','In the company of other dreamers']],['How much time will you give your ideas?',['A short moment to jot something down','Long enough to let them grow']],['What kind of words would move you?',['Heartfelt reflections on love and grace','A story that sparks hope']]]
+];
+
+const ALT=[
+[6,'The inspiring biography of a brilliant mind and quiet perseverance.'],
+[5,'A sweeping story of human resilience and connection from the SoulTalk shelf.'],
+[22,'Reflections on awareness and inner calm from the SoulTalk shelf.'],
+[1,'Explores how spiritual practice and contemplation shape calm.'],
+[11,'Practical nutrition and wellness guidance for everyday living.'],
+[13,'A world divided by blood where courage sparks change.'],
+[19,'A gripping mystery race across historic landmarks.'],
+[3,'A moving story about hope, connection and finding meaning.']
+];
+
+function allWorkshops(){
+const mappedCustom=customWs.map(w=>({
+id:w.id,
+title:w.title,
+titleAr:w.title,
+desc:w.desc||'',
+descAr:w.desc||'',
+date:w.date,
+time:w.time||'7:00 PM',
+price:0,
+seats:Number(w.seats)||10,
+icon:'📖',
+bookIndex:typeof w.bookIndex==='number'?w.bookIndex:0,
+host:w.host||'',
+isCustom:true
+}));
+return [...WS,...mappedCustom];
+}
+
+function openMoodConfirm(idx){
+pendingMoodIndex=idx;
+const MD=i=>AR()?MOODS_AR[i]:MOODS[i];
+const moodName=MD(idx)[0];
+$('#moodPopupTitle').textContent=t('mood_popup_title',moodName);
+$('#moodPopupDesc').textContent=t('mood_popup_desc',moodName);
+$('#moodConfirmBtn').textContent=t('mood_ok');
+$('#moodCancelBtn').textContent=t('mood_cancel');
+$('#moodConfirmModal').classList.add('on');
+}
+
+function closeMoodConfirm(){
+pendingMoodIndex=null;
+$('#moodConfirmModal').classList.remove('on');
+}
+
+$('#moodConfirmBtn').onclick=()=>{
+if(pendingMoodIndex===null)return;
+const chosen=pendingMoodIndex;
+closeMoodConfirm();
+st={s:1,m:chosen,a:[]};
+mood();
+};
+
+$('#moodCancelBtn').onclick=closeMoodConfirm;
+$('#closeMoodPopup').onclick=closeMoodConfirm;
+$('#moodConfirmModal').addEventListener('click',e=>{
+if(e.target.id==='moodConfirmModal')closeMoodConfirm();
+});
+
+function mood(){
+$('#steps').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<=st.s?'on':''}"></i>`).join('');
+const el=$('#mbody');
+const MD=i=>AR()?MOODS_AR[i]:MOODS[i];
+const wsList=allWorkshops();
+
+if(st.s===0){
+el.innerHTML=`<p class="lead">${t('m_lead')}</p><div class="grid g3">`+
+MOODS.map((m,i)=>`<button class="card mood" data-i="${i}"><div class="e">${m[1]}</div><b>${MD(i)[0]}</b><span>${MD(i)[1]}</span></button>`).join('')+'</div>';
+
+el.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{
+openMoodConfirm(+b.dataset.i);
+});
+}
+else if(st.s<=4){
+const q=(AR()?Q_AR:Q)[st.m][st.s-1];
+el.innerHTML=`<p class="k">${t('qhead',st.s,MD(st.m)[0])}</p><h3 style="font-size:24px;margin:6px 0">${q[0]}</h3><div class="opts">`+
+q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+
+`</div><button class="btn alt sm" id="back">${t('back')}</button>`;
+
+el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+st.a[st.s-1]=+b.dataset.i;st.s++;mood();
+});
+$('#back').onclick=()=>{st.s--;mood()};
+}
+else{
+const wasUnlocked=moodDiscountUnlocked;
+moodDiscountUnlocked=true;
+moodDiscountActive=true;
+saveState();
+draw();
+if(!wasUnlocked){
+toast(t('disc_toast'));
+}
+
+const m=MOODS[st.m],[e,c,tt,r]=st.a,bi=r?ALT[st.m][0]:m[3],bk=BOOKS[bi],w=wsList[m[7][c]%wsList.length];
+const bw=AR()?(r?ALT_AR[st.m]:MOODS_AR[st.m][2]):(r?ALT[st.m][1]:m[4]);
+const drObj=m[5][e];
+const dsObj=m[6][tt];
+const drTitle=AR()?MOODS_AR[st.m][3][e]:drObj[0];
+const dsTitle=AR()?MOODS_AR[st.m][4][tt]:dsObj[0];
+const wTitle=AR()?(w.titleAr||w.title):w.title;
+const wDesc=AR()?(w.descAr||w.desc):w.desc;
+const bl=bkL(bi);
+const leftStock=getStock(bi);
+
+el.innerHTML=`
+<div class="discount-banner">
+<div>
+<b>🎁 ${esc(t('disc_title'))}</b>
+<span>${esc(t('disc_desc'))}</span>
+</div>
+<a class="btn sm" href="#shop">${esc(t('h_btn2'))}</a>
+</div>
+<h3 style="font-size:26px;margin:0 0 4px">${t('yourpick',m[1],MD(st.m)[0])}</h3>
+<p class="lead" style="margin-bottom:16px">${MD(st.m)[1]}</p>
+<div class="grid g2">
+<div class="card rec">${cover(bi)}<div><div class="k">${t('book')} · ${esc(bl.lang)}</div><h3>${esc(bl.title)}</h3><p>${esc(bl.author)}. ${esc(bw)}</p><span class="pr">${bd(bk[3])} · ${leftStock>0?t('instock',leftStock):t('outstock')}</span><br><button class="btn sm" id="add" ${leftStock<=0?'disabled':''}>${leftStock<=0?t('outstock'):t('add')}</button></div></div>
+<div class="card rec"><div class="ph">☕</div><div><div class="k">${t('drink')}</div><h3>${esc(drTitle)}</h3><p>${e?t('drink_e'):t('drink_c')}</p><span class="pr">${bd(drObj[1])}</span><br><button type="button" class="btn sm" id="addDrink">${t('add')}</button></div></div>
+<div class="card rec"><div class="ph">🍰</div><div><div class="k">${t('dessert')}</div><h3>${esc(dsTitle)}</h3><p>${tt?t('dess_e'):t('dess_q')}</p><span class="pr">${bd(dsObj[1])}</span><br><button type="button" class="btn sm" id="addDess">${t('add')}</button></div></div>
+<div class="card rec"><div class="ph">${w.icon||'📖'}</div><div><div class="k">${t('workshop')}</div><h3>${esc(wTitle)}</h3><p>${esc(wDesc)}<br>${esc(w.date)} · ${esc(w.time)}</p><a class="btn sm" href="#workshops">${t('see')}</a></div></div>
+</div>
+<p style="margin-top:20px"><button class="btn alt" id="again">${t('again')}</button></p>`;
+
+if(leftStock>0){
+$('#add').onclick=()=>{
+addCart(bi);
+$('#add').textContent=t('added');
+};
+}
+$('#addDrink').onclick=()=>{
+addExtraCart({name:drObj[0],nameAr:drTitle,price:drObj[1]});
+$('#addDrink').textContent=t('added');
+};
+$('#addDess').onclick=()=>{
+addExtraCart({name:dsObj[0],nameAr:dsTitle,price:dsObj[1]});
+$('#addDess').textContent=t('added');
+};
+$('#again').onclick=()=>{st={s:0,m:null,a:[]};mood()};
+}
+}
+
+function addCart(i){
+const idx=Number(i);
+if(getStock(idx)<=0){
+toast(t('outstock'));
+return;
+}
+cart[idx]=(cart[idx]||0)+1;
+draw();
+toast(t('toast_add',bkL(idx).title));
+}
+
+function addExtraCart(item){
+const key='x:'+item.name;
+cart[key]=(cart[key]||0)+1;
+draw();
+toast(t('toast_add',AR()?(item.nameAr||item.name):item.name));
+}
+
+function getCartEntry(key){
+if(String(key).startsWith('x:')){
+const rawName=String(key).slice(2);
+const found=EXTRA_ITEMS.find(it=>it.name===rawName);
+if(found){
+return{
+key,
+title:AR()?(found.nameAr||found.name):found.name,
+rawTitle:found.name,
+price:found.price,
+maxQty:99
+};
+}
+}
+const idx=Number(key);
+if(BOOKS[idx]){
+return{
+key,
+title:bkL(idx).title,
+rawTitle:BOOKS[idx][0],
+price:BOOKS[idx][3],
+maxQty:BOOKS[idx][4]
+};
+}
+return null;
+}
+
+function orderInfo(){
+const keys=Object.keys(cart).filter(k=>cart[k]>0&&getCartEntry(k));
+const subtotal=keys.reduce((s,k)=>s+cart[k]*getCartEntry(k).price,0);
+const discountRate=(moodDiscountUnlocked&&moodDiscountActive)?0.15:0;
+const discountAmount=subtotal*discountRate;
+const total=Math.max(0,subtotal-discountAmount);
+return{
+method:pay,
+fulfillment:'pickup',
+discountApplied:discountRate>0,
+discountPercent:discountRate>0?15:0,
+discountAmount:Number(discountAmount.toFixed(3)),
+subtotal:Number(subtotal.toFixed(3)),
+items:keys.map(k=>{
+const e=getCartEntry(k);
+return{title:e.rawTitle,qty:cart[k],price:e.price};
+}),
+total:Number(total.toFixed(3))
+};
+}
+
+const payStatus=k=>k==='apple'?(PAYMENT.applePay?'':t('st_apple')):k==='card'?(PAYMENT.card?'':t('st_card')):k==='cash'?t('st_cash'):'';
+
+async function saveOrderRemote(o){
+try{
+await sbReq('orders','POST',{
+payment_method:o.method,
+items:o.items,
+total:Number(o.total.toFixed(3))
+});
+}catch(e){}
+}
+
+function placeOrder(){
+const note=(msg,bad)=>{const n=$('#pnote');n.textContent=msg;n.classList.toggle('bad',!!bad)};
+if(!pay){note(t('pickpay'),true);return}
+const o=orderInfo();
+saveOrderRemote(o);
+
+const fLabel=t('fulfill_pickup');
+const discTag=o.discountApplied?` · ${t('disc_applied')} (-${bd(o.discountAmount)})`:'';
+
+if(pay==='apple'){
+if(typeof PAYMENT.applePay==='function')PAYMENT.applePay(o);else note(t('st_apple')+' · '+fLabel+discTag+' · '+t('order_saved'),false);
+return;
+}
+if(pay==='card'){
+if(typeof PAYMENT.card==='function')PAYMENT.card(o);else note(t('st_card')+' · '+fLabel+discTag+' · '+t('order_saved'),false);
+return;
+}
+if(PAYMENT.whatsapp){
+const lines=[
+t('cash_wa_head')+' ('+fLabel+' · '+t('pm_cash')+')',
+...o.items.map(x=>`- ${x.title} × ${x.qty} = BD ${(x.qty*x.price).toFixed(3)}`),
+'Subtotal: BD '+o.subtotal.toFixed(3),
+...(o.discountApplied?['Mood Discount (15%): -BD '+o.discountAmount.toFixed(3)]:[]),
+'Total: BD '+o.total.toFixed(3)
+];
+window.open('https://wa.me/'+PAYMENT.whatsapp+'?text='+encodeURIComponent(lines.join('\n')),'_blank');
+Object.keys(cart).forEach(k=>delete cart[k]);
+coOpen=false;cartMsg=t('cash_wa');
+draw();
+}else{
+Object.keys(cart).forEach(k=>delete cart[k]);
+coOpen=false;cartMsg=t('cash_nowa')+' ('+fLabel+discTag+')';
+draw();
+}
+}
+
+function draw(){
+fulfill='pickup';
+saveState();
+const q=$('#q').value.trim().toLowerCase();
+const cats=['All',...new Set(BOOKS.map(b=>b[2]))];
+
+$('#cats').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c==='All'?t('all'):catL(c)}</button>`).join('');
+$('#cats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+cat=b.dataset.c;draw();
+});
+
+const have=new Set(BOOKS.map(b=>b[0][0].toUpperCase()));
+$('#az').innerHTML=`<button class="chip ${letter==='All'?'on':''}" data-l="All">${t('azall')}</button>`+
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<button class="chip ${letter===c?'on':''} ${have.has(c)?'':'none'}" data-l="${c}">${c}</button>`).join('');
+$('#az').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
+letter=(b.dataset.l===letter)?'All':b.dataset.l;draw();
+});
+
+const list=BOOKS.map((b,i)=>[b,i]).filter(([b,i])=>{
+const hay=(b[0]+' '+b[1]+' '+b[2]+' '+BOOKS_AR[i].join(' ')).toLowerCase();
+return(cat==='All'||b[2]===cat)&&(letter==='All'||b[0][0].toUpperCase()===letter)&&hay.includes(q);
+});
+
+$('#books').innerHTML=list.map(([b,i])=>{
+const l=bkL(i);
+const leftStock=getStock(i);
+return `
+<div class="card bk">${cover(i)}<div>
+<span class="pill">${esc(catL(b[2]))} · ${esc(l.lang)}</span>
+<h3>${esc(l.title)}</h3>
+${l.sub?`<div class="note en">${esc(l.sub)}</div>`:''}
+<div class="note">${esc(l.author)}</div>
+<p>${esc(l.blurb)}</p>
+<span class="pr">${bd(b[3])} · ${leftStock>0?t('instock',leftStock):t('outstock')}</span>${cart[i]?`<span class="incart">${t('incart',cart[i])}</span>`:''}<br>
+${leftStock>0?`<button class="btn sm" data-a="${i}">${t('add')}</button>`:`<button class="btn sm" disabled>${t('outstock')}</button>`}
+</div></div>`;
+}).join('')||`<p>${letter!=='All'&&!q&&cat==='All'?t('nobooks_l',letter):t('nobooks')}</p>`;
+
+$('#books').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>addCart(b.dataset.a));
+
+const keys=Object.keys(cart).filter(k=>cart[k]>0&&getCartEntry(k));
+const n=keys.reduce((s,k)=>s+cart[k],0);
+const sub=keys.reduce((s,k)=>s+cart[k]*getCartEntry(k).price,0);
+const hasDisc=moodDiscountUnlocked&&moodDiscountActive;
+const discAmt=hasDisc?sub*0.15:0;
+const tot=Math.max(0,sub-discAmt);
+if(!n)coOpen=false;
+
+$('#cn').textContent=t('cartn',n);
+
+const discBar=moodDiscountUnlocked?`
+<div class="disc-row">
+<div>
+<b>🎁 ${esc(t('disc_title'))}</b>
+<div class="note">${hasDisc?`−${bd(discAmt)}`:esc(t('disc_desc'))}</div>
+</div>
+<button type="button" class="chip" id="toggleDisc">${hasDisc?esc(t('disc_remove')):esc(t('disc_restore'))}</button>
+</div>`:'';
+
+const payOpts=[['apple','📱'],['cash','💵'],['card','💳']];
+const checkout=coOpen?`
+<div class="co">
+<h3 style="margin:0 0 6px">${t('fulfill_title')}</h3>
+<div class="fulfill">
+<button type="button" class="chip on" data-f="pickup">${t('fulfill_pickup')}</button>
+<button type="button" class="chip disabled-soon" data-f="delivery" aria-disabled="true">${t('fulfill_delivery')}</button>
+</div>
+<h3 style="margin:0">${t('payhow')}</h3>
+<div class="pay" role="radiogroup" aria-label="${t('payhow')}">
+${payOpts.map(([k,ic])=>`<label class="pm ${pay===k?'on':''}"><input type="radio" name="pay" value="${k}" ${pay===k?'checked':''}><span class="pi">${ic}</span><span><b>${t('pm_'+k)}</b><span class="note">${t('pm_'+k+'_d')}</span></span></label>`).join('')}
+</div>
+<div class="note pnote" id="pnote" role="status">${pay?payStatus(pay):''}</div>
+<button class="btn" id="place">${t('place')}</button>
+<button class="btn alt" id="coback">${t('backcart')}</button>
+</div>`:`<button class="btn" id="co">${t('checkout')}</button><p class="note" id="cm">${t('gate')}</p>`;
+
+$('#cart').innerHTML=n?
+`<h3 style="margin-top:0">${t('yourcart')}</h3>`+
+keys.map(k=>{
+const entry=getCartEntry(k);
+const canInc=cart[k]<entry.maxQty;
+return `<div class="l"><span>${esc(entry.title)} × ${cart[k]}</span><span class="qty"><button class="chip" data-m="${esc(k)}" aria-label="−">−</button><b>${cart[k]}</b><button class="chip" data-p="${esc(k)}" aria-label="+" ${canInc?'':'disabled'}>+</button> ${bd(cart[k]*entry.price)} <button class="chip" data-r="${esc(k)}">${t('remove')}</button></span></div>`;
+}).join('')+
+discBar+
+`<p style="margin:10px 0 6px"><b>${t('items')}: ${n} · ${t('subtotal')}: ${bd(sub)}</b></p>`+
+(hasDisc?`<p class="note" style="margin:0 0 6px;color:var(--green)"><b>${t('disc_applied')}: −${bd(discAmt)}</b></p>`:'')+
+`<p style="margin:0 0 12px;font-size:17px"><b>${t('total')}: ${bd(tot)}</b></p>`+
+checkout:
+`${cartMsg?`<p class="note" id="cartmsg">${cartMsg}</p>`:''}${discBar}<b>${t('empty')}</b><p class="note">${t('emptyp')}</p>`;
+
+if(n)cartMsg='';
+
+const cr=$('#cart');
+const tdBtn=$('#toggleDisc');
+if(tdBtn){
+tdBtn.onclick=()=>{
+moodDiscountActive=!moodDiscountActive;
+saveState();
+draw();
+};
+}
+
+cr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+const k=b.dataset.m;cart[k]--;if(cart[k]<=0)delete cart[k];draw();
+});
+cr.querySelectorAll('[data-p]').forEach(b=>{
+if(b.disabled)return;
+b.onclick=()=>{cart[b.dataset.p]++;draw()};
+});
+cr.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+delete cart[b.dataset.r];draw();
+});
+
+if(n){
+if(coOpen){
+cr.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+if(b.dataset.f==='delivery'){
+toast(t('delivery_soon_toast'));
+return;
+}
+fulfill='pickup';
+saveState();
+draw();
+});
+cr.querySelectorAll('input[name=pay]').forEach(r=>r.onchange=()=>{
+pay=r.value;saveState();
+cr.querySelectorAll('.pm').forEach(l=>l.classList.toggle('on',l.querySelector('input').value===pay));
+const pn=$('#pnote');pn.textContent=payStatus(pay);pn.classList.remove('bad');
+});
+$('#place').onclick=placeOrder;
+$('#coback').onclick=()=>{coOpen=false;draw()};
+}else{
+$('#co').onclick=()=>{coOpen=true;draw()};
+}
+}
+}
+
+$('#q').oninput=draw;
+
+$('#cn').addEventListener('click',e=>{
+e.preventDefault();
+if(location.hash!=='#shop')location.hash='#shop';
+setTimeout(()=>$('#cart').scrollIntoView({behavior:'smooth',block:'center'}),location.hash==='#shop'?0:150);
+});
+
+function populateBookSelect(){
+const sel=$('#cwsBook');
+if(!sel)return;
+const prev=sel.value;
+sel.innerHTML=BOOKS.map((b,i)=>{
+const label=bkL(i).title+' — '+bkL(i).author;
+return `<option value="${i}">${esc(label)}</option>`;
+}).join('');
+if(prev&&BOOKS[prev])sel.value=prev;
+}
+
+function populateReviewBookTypes(){
+const sel=$('#rvbook');
+if(!sel)return;
+const prev=sel.value;
+const cats=[...new Set(BOOKS.map(b=>b[2]))];
+const typeOptions=cats.map(c=>({
+value:catL(c),
+label:(AR()?'نوع الكتاب: ':'Book Type: ')+catL(c)
+}));
+const bookOptions=BOOKS.map((b,i)=>({
+value:bkL(i).title,
+label:bkL(i).title
+}));
+sel.innerHTML=
+`<option value="">${esc(t('r_book_ph'))}</option>`+
+typeOptions.map(o=>`<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('')+
+bookOptions.map(o=>`<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
+if(prev)sel.value=prev;
+}
+
+function wsd(){
+saveState();
+populateBookSelect();
+const list=allWorkshops();
+$('#ws').innerHTML=list.map(w=>{
+const rObj=reg[w.id]||{date:w.date,booked:false};
+const chosenDate=rObj.date||w.date;
+const wTitle=AR()?(w.titleAr||w.title):w.title;
+const wDesc=AR()?(w.descAr||w.desc):w.desc;
+const bookInfo=BOOKS[w.bookIndex]?bkL(w.bookIndex):null;
+return `
+<div class="card rec" data-ws="${esc(w.id)}"><div class="ph">${w.icon||'📖'}</div><div style="flex:1">
+<h3>${esc(wTitle)}</h3>
+<p>${esc(wDesc)}</p>
+${bookInfo?`<div class="note"><b>${t('featured_book',esc(bookInfo.title))}</b></div>`:''}
+${w.host?`<div class="note">${esc(w.host)}</div>`:''}
+<div class="cal-row">
+<label class="note" for="d-${esc(w.id)}">${t('pick_date')}</label>
+<input type="date" id="d-${esc(w.id)}" data-wdate="${esc(w.id)}" value="${esc(chosenDate)}">
+</div>
+<p class="note">${esc(chosenDate)} · ${esc(w.time)} · ${w.price?bd(w.price):t('free')} · ${t('seats',Math.max(0,w.seats-(rObj.booked?1:0)))}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+<button type="button" class="btn sm ${rObj.booked?'ok':''}" data-w="${esc(w.id)}">${rObj.booked?t('registered'):t('register')}</button>
+${w.isCustom?`<button type="button" class="chip del" data-delws="${esc(w.id)}">${t('delete_ws')}</button>`:''}
+</div>
+</div></div>`;
+}).join('');
+
+document.querySelectorAll('[data-wdate]').forEach(inp=>{
+inp.onchange=()=>{
+const id=inp.dataset.wdate;
+reg[id]=Object.assign({booked:false},reg[id],{date:inp.value});
+wsd();
+};
+});
+
+document.querySelectorAll('[data-w]').forEach(b=>{
+b.onclick=()=>{
+const id=b.dataset.w;
+const item=list.find(x=>x.id===id);
+const cur=reg[id]||{date:item?item.date:'',booked:false};
+reg[id]={date:cur.date||(item?item.date:''),booked:!cur.booked};
+wsd();
+};
+});
+
+document.querySelectorAll('[data-delws]').forEach(b=>{
+b.onclick=()=>{
+const id=b.dataset.delws;
+customWs=customWs.filter(x=>x.id!==id);
+delete reg[id];
+wsd();
+mood();
+toast(t('r_del_ok'));
+};
+});
+}
+
+$('#createWsForm').addEventListener('submit',e=>{
+e.preventDefault();
+const title=$('#cwsTitle').value.trim();
+const bookIndex=Number($('#cwsBook').value||0);
+const date=$('#cwsDate').value;
+const time=$('#cwsTime').value||'7:00 PM';
+const seats=Number($('#cwsSeats').value)||10;
+const host=$('#cwsHost').value.trim()||(currentUser&&(currentUser.name||currentUser.email)||'');
+const desc=$('#cwsNote').value.trim()||bkL(bookIndex).blurb;
+const msg=$('#cwsMsg');
+if(!title||!date){msg.textContent=t('cw_err');return}
+customWs.push({
+id:'ws-custom-'+Date.now().toString(36),
+title,
+desc,
+date,
+time,
+seats,
+bookIndex,
+host
+});
+saveState();
+wsd();
+mood();
+$('#cwsTitle').value='';
+$('#cwsNote').value='';
+msg.textContent=t('cw_created');
+toast(t('cw_created'));
+});
+
+let RV={list:[],votes:{}};
+try{
+const r=JSON.parse(localStorage.getItem('soultalk-reviews')||'null');
+if(r&&Array.isArray(r.list))RV={list:r.list,votes:r.votes||{}};
+}catch(e){}
+function saveRV(){try{localStorage.setItem('soultalk-reviews',JSON.stringify(RV))}catch(e){}}
+
+async function sbReq(path,method='GET',body=null){
+const authToken=(currentUser&&currentUser.token)?currentUser.token:SUPABASE_KEY;
+const res=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{
+method,
+headers:{
+apikey:SUPABASE_KEY,
+Authorization:`Bearer ${authToken}`,
+'Content-Type':'application/json',
+Prefer:method==='POST'?'return=representation':'return=minimal'
+},
+body:body?JSON.stringify(body):undefined
+});
+if(!res.ok)throw new Error(await res.text());
+return method==='GET'?res.json():true;
+}
+
+async function loadRemoteReviews(){
+try{
+const rows=await sbReq('reviews?select=*&order=ts.desc');
+if(Array.isArray(rows)){
+RV.list=rows.map(r=>({...r,replies:Array.isArray(r.replies)?r.replies:[]}));
+saveRV();
+rv();
+}
+}catch(e){}
+}
+
+const openR={},drafts={};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function fdate(ts){
+try{return new Date(ts).toLocaleDateString(AR()?'ar-BH-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric'})}
+catch(e){return ''}
+}
+
+function canDeleteReview(r){
+if(myReviewIds.includes(r.id))return true;
+if(currentUser&&currentUser.name&&r.name===currentUser.name)return true;
+return false;
+}
+
+function canDeleteReply(r,p){
+if(myReplyIds.includes(p.id))return true;
+if(myReviewIds.includes(r.id))return true;
+if(currentUser&&currentUser.name&&p.name===currentUser.name)return true;
+return false;
+}
+
+function rv(){
+const query=($('#rvSearch')?$('#rvSearch').value:'').trim().toLowerCase();
+const filtered=query?RV.list.filter(r=>{
+const bTitle=(r.bookTitle||'').toLowerCase();
+const txt=(r.text||'').toLowerCase();
+return bTitle.includes(query)||txt.includes(query);
+}):RV.list;
+
+$('#rvcount').textContent=t('r_count',filtered.length);
+$('#rvlist').innerHTML=filtered.length?filtered.map(r=>{
+const v=RV.votes[r.id],d=drafts[r.id]||{text:''};
+const showDel=canDeleteReview(r);
+return `<div class="card rv" data-id="${r.id}">
+<div class="rvh">${r.bookTitle?`<span class="pill">📖 ${esc(r.bookTitle)}</span>`:`<b>${esc(t('r_guest'))}</b>`}<span class="note">${fdate(r.ts)}</span></div>
+<p class="rvt" dir="auto">${esc(r.text)}</p>
+<div class="rva">
+<button type="button" class="chip ${v==='l'?'on':''}" data-act="like" aria-pressed="${v==='l'}" aria-label="${t('r_like')}">👍 <span class="lc">${r.likes}</span></button>
+<button type="button" class="chip ${v==='d'?'on':''}" data-act="dislike" aria-pressed="${v==='d'}" aria-label="${t('r_dislike')}">👎 <span class="dc">${r.dislikes}</span></button>
+<button type="button" class="chip" data-act="reply">${t('r_reply',r.replies.length)}</button>
+${showDel?`<button type="button" class="chip del" data-act="del">${t('r_del')}</button>`:''}
+</div>
+${r.replies.length?`<div class="rps">${r.replies.map(p=>{
+const allowRepDel=canDeleteReply(r,p);
+return `<div class="rp" data-pid="${esc(p.id)}"><div class="rp-top"><span class="note">${fdate(p.ts)}</span>${allowRepDel?`<button type="button" class="chip del" style="padding:4px 10px;font-size:12px" data-act="delreply" data-pid="${esc(p.id)}">${t('r_del')}</button>`:''}</div><p dir="auto">${esc(p.text)}</p></div>`;
+}).join('')}</div>`:''}
+${openR[r.id]?`<div class="rpf">
+<textarea rows="2" maxlength="600" data-f="text" placeholder="${t('r_rtext')}">${esc(d.text)}</textarea>
+<button type="button" class="btn sm" data-act="send">${t('r_send')}</button>
+<button type="button" class="btn alt sm" data-act="cancel">${t('r_cancel')}</button>
+<span class="note" data-f="msg" role="status"></span>
+</div>`:''}
+</div>`;
+}).join(''):`<p class="note">${t('r_empty')}</p>`;
+}
+
+if($('#rvSearch'))$('#rvSearch').oninput=rv;
+
+function currentAuthorLabel(){
+if(currentUser&&(currentUser.name||currentUser.email))return currentUser.name||currentUser.email;
+return t('r_guest');
+}
+
+$('#rvf').addEventListener('submit',e=>{
+e.preventDefault();
+const text=$('#rvtext').value.trim();
+const bookTitle=($('#rvbook')?$('#rvbook').value:'').trim();
+const msg=$('#rvmsg');
+if(!text){msg.textContent=t('r_err');return}
+const recentDup=RV.list.some(item=>item.text===text&&(Date.now()-item.ts)<10000);
+if(recentDup){msg.textContent=t('r_dup');return}
+const item={id:uid(),name:currentAuthorLabel(),bookTitle,text,ts:Date.now(),likes:0,dislikes:0,replies:[]};
+RV.list.unshift(item);
+myReviewIds.unshift(item.id);
+saveMyReviewIds();
+saveRV();
+sbReq('reviews','POST',item).catch(()=>{});
+$('#rvtext').value='';
+if($('#rvbook'))$('#rvbook').value='';
+msg.textContent=t('r_ok');
+setTimeout(()=>{if(msg.textContent===t('r_ok'))msg.textContent=''},2000);
+rv();
+});
+
+$('#rvlist').addEventListener('input',e=>{
+const f=e.target.dataset.f;if(!f)return;
+const id=e.target.closest('.rv').dataset.id;
+drafts[id]=drafts[id]||{text:''};
+drafts[id][f]=e.target.value;
+});
+
+$('#rvlist').addEventListener('click',e=>{
+const b=e.target.closest('[data-act]');if(!b)return;
+const card=b.closest('.rv'),id=card.dataset.id,r=RV.list.find(x=>x.id===id);
+if(!r)return;
+const act=b.dataset.act;
+
+if(act==='like'||act==='dislike'){
+const v=act==='like'?'l':'d',cur=RV.votes[id];
+if(cur==='l')r.likes--;
+if(cur==='d')r.dislikes--;
+if(cur===v)delete RV.votes[id];
+else{RV.votes[id]=v;v==='l'?r.likes++:r.dislikes++}
+saveRV();
+sbReq(`reviews?id=eq.${encodeURIComponent(id)}`,'PATCH',{likes:r.likes,dislikes:r.dislikes}).catch(()=>{});
+rv();
+}
+else if(act==='del'){
+RV.list=RV.list.filter(x=>x.id!==id);
+myReviewIds=myReviewIds.filter(x=>x!==id);
+saveMyReviewIds();
+saveRV();
+sbReq(`reviews?id=eq.${encodeURIComponent(id)}`,'DELETE').catch(()=>{});
+rv();
+toast(t('r_del_ok'));
+}
+else if(act==='delreply'){
+const pid=b.dataset.pid;
+r.replies=(r.replies||[]).filter(p=>p.id!==pid);
+myReplyIds=myReplyIds.filter(x=>x!==pid);
+saveMyReplyIds();
+saveRV();
+sbReq(`reviews?id=eq.${encodeURIComponent(id)}`,'PATCH',{replies:r.replies}).catch(()=>{});
+rv();
+toast(t('r_del_ok'));
+}
+else if(act==='reply'){openR[id]=!openR[id];rv()}
+else if(act==='cancel'){openR[id]=false;rv()}
+else if(act==='send'){
+const d=drafts[id]||{text:''};
+if(!d.text.trim()){card.querySelector('[data-f=msg]').textContent=t('r_err');return}
+const repId=uid();
+r.replies.push({id:repId,name:currentAuthorLabel(),text:d.text.trim(),ts:Date.now()});
+myReplyIds.unshift(repId);
+saveMyReplyIds();
+delete drafts[id];openR[id]=false;
+saveRV();
+sbReq(`reviews?id=eq.${encodeURIComponent(id)}`,'PATCH',{replies:r.replies}).catch(()=>{});
+rv();
+}
+});
+
+function getPhoneAccounts(){
+try{
+const raw=JSON.parse(localStorage.getItem(PHONE_ACCOUNTS_KEY)||'{}');
+return raw&&typeof raw==='object'?raw:{};
+}catch(e){return {}}
+}
+
+function savePhoneAccounts(obj){
+try{localStorage.setItem(PHONE_ACCOUNTS_KEY,JSON.stringify(obj))}catch(e){}
+}
+
+function normalizePhone(p){
+return String(p||'').replace(/[^\d+]/g,'').trim();
+}
+
+function setAuthMethod(method){
+authMethod=method;
+const isPhone=method==='phone';
+$('#methodEmail').classList.toggle('on',!isPhone);
+$('#methodPhone').classList.toggle('on',isPhone);
+$('#authEmail').style.display=isPhone?'none':'block';
+$('#authEmail').required=!isPhone;
+$('#authPhone').style.display=isPhone?'block':'none';
+$('#authPhone').required=isPhone;
+$('#authMsg').textContent='';
+$('#authMsg').classList.remove('ok');
+}
+
+function setAuthMode(mode){
+authMode=mode;
+const isSignup=mode==='signup';
+$('#tabLogin').classList.toggle('on',!isSignup);
+$('#tabSignup').classList.toggle('on',isSignup);
+$('#authName').style.display=isSignup?'block':'none';
+$('#authName').required=isSignup;
+$('#authMsg').textContent='';
+$('#authMsg').classList.remove('ok');
+$('#authModalTitle').textContent=isSignup?(AR()?'إنشاء حساب':'Create account'):(AR()?'تسجيل الدخول':'Sign in');
+$('#tabLogin').textContent=AR()?'تسجيل الدخول':'Sign in';
+$('#tabSignup').textContent=AR()?'حساب جديد':'Create account';
+$('#methodEmail').textContent=AR()?'البريد الإلكتروني':'Email';
+$('#methodPhone').textContent=AR()?'رقم التلفون':'Phone number';
+$('#authName').placeholder=AR()?'الاسم الكامل':'Your name';
+$('#authEmail').placeholder=AR()?'البريد الإلكتروني':'Email address';
+$('#authPhone').placeholder=AR()?'رقم التلفون (مثال: +973 3300 0000)':'Phone number (e.g. +973 3300 0000)';
+$('#authPass').placeholder=AR()?'كلمة المرور (6 أحرف على الأقل)':'Password (min 6 characters)';
+$('#authSubmit').textContent=isSignup?(AR()?'إنشاء حساب':'Create account'):(AR()?'دخول':'Sign in');
+}
+
+function openAuthModal(){
+setAuthMode('login');
+setAuthMethod('email');
+$('#authModal').classList.add('on');
+}
+
+function closeAuthModal(){
+$('#authModal').classList.remove('on');
+}
+
+function logoutUser(){
+currentUser=null;
+try{localStorage.removeItem(AUTH_STORAGE_KEY)}catch(e){}
+renderAuthUI();
+rv();
+toast(AR()?'تم تسجيل الخروج':'Signed out');
+}
+
+function restoreAuthSession(){
+try{
+const raw=localStorage.getItem(AUTH_STORAGE_KEY);
+if(raw)currentUser=JSON.parse(raw);
+}catch(e){}
+}
+
+function renderAuthUI(){
+const badge=$('#authUser');
+const btn=$('#authBtn');
+if(!badge||!btn)return;
+if(currentUser){
+badge.style.display='';
+badge.textContent=currentUser.name||currentUser.phone||currentUser.email;
+btn.textContent=AR()?'خروج':'Sign out';
+btn.onclick=logoutUser;
+}else{
+badge.style.display='none';
+badge.textContent='';
+btn.textContent=AR()?'دخول':'Sign in';
+btn.onclick=openAuthModal;
+}
+}
+
+$('#tabLogin').onclick=()=>setAuthMode('login');
+$('#tabSignup').onclick=()=>setAuthMode('signup');
+$('#methodEmail').onclick=()=>setAuthMethod('email');
+$('#methodPhone').onclick=()=>setAuthMethod('phone');
+$('#closeAuthModal').onclick=closeAuthModal;
+$('#authModal').addEventListener('click',e=>{
+if(e.target.id==='authModal')closeAuthModal();
+});
+
+$('#authForm').addEventListener('submit',async e=>{
+e.preventDefault();
+const msg=$('#authMsg');
+const password=$('#authPass').value;
+const fullName=$('#authName').value.trim();
+msg.classList.remove('ok');
+
+if(authMethod==='phone'){
+const cleanPhone=normalizePhone($('#authPhone').value);
+if(cleanPhone.length<7){
+msg.textContent=AR()?'يرجى إدخال رقم تلفون صحيح':'Please enter a valid phone number';
+return;
+}
+const accounts=getPhoneAccounts();
+if(authMode==='signup'){
+const accName=fullName||cleanPhone;
+accounts[cleanPhone]={name:accName,password,phone:cleanPhone};
+savePhoneAccounts(accounts);
+currentUser={name:accName,phone:cleanPhone,token:''};
+try{localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(currentUser))}catch(err){}
+renderAuthUI();
+rv();
+closeAuthModal();
+toast(AR()?`أهلاً ${currentUser.name}`:`Welcome, ${currentUser.name}`);
+return;
+}
+const existing=accounts[cleanPhone];
+if(existing&&existing.password!==password){
+msg.textContent=AR()?'كلمة المرور غير صحيحة لهذا الرقم':'Incorrect password for this phone number';
+return;
+}
+const displayName=(existing&&existing.name)||cleanPhone;
+if(!existing){
+accounts[cleanPhone]={name:displayName,password,phone:cleanPhone};
+savePhoneAccounts(accounts);
+}
+currentUser={name:displayName,phone:cleanPhone,token:''};
+try{localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(currentUser))}catch(err){}
+renderAuthUI();
+rv();
+closeAuthModal();
+toast(AR()?`أهلاً ${currentUser.name}`:`Welcome, ${currentUser.name}`);
+return;
+}
+
+const email=$('#authEmail').value.trim();
+msg.textContent=AR()?'جاري التحقق…':'Please wait…';
+
+try{
+const endpoint=authMode==='signup'?'signup':'token?grant_type=password';
+const payload=authMode==='signup'?{email,password,data:{full_name:fullName||email.split('@')[0]}}:{email,password};
+const res=await fetch(`${SUPABASE_URL}/auth/v1/${endpoint}`,{
+method:'POST',
+headers:{
+apikey:SUPABASE_KEY,
+'Content-Type':'application/json'
+},
+body:JSON.stringify(payload)
+});
+const data=await res.json();
+if(!res.ok){
+throw new Error(data.msg||data.error_description||data.message||'Error');
+}
+if(authMode==='signup'&&!data.access_token){
+msg.classList.add('ok');
+msg.textContent=AR()?'تم إنشاء الحساب! تحقق من بريدك الإلكتروني أو سجّل الدخول الآن.':'Account created! Check your email or sign in now.';
+return;
+}
+const user=data.user||{};
+const meta=user.user_metadata||{};
+currentUser={
+name:meta.full_name||fullName||email.split('@')[0],
+email:user.email||email,
+token:data.access_token||''
+};
+try{localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(currentUser))}catch(err){}
+renderAuthUI();
+rv();
+closeAuthModal();
+toast(AR()?`أهلاً ${currentUser.name}`:`Welcome, ${currentUser.name}`);
+}catch(err){
+msg.textContent=err.message||(AR()?'تعذر تسجيل الدخول، تأكد من البيانات':'Authentication failed');
+}
+});
+
+function applyLang(){
+document.documentElement.lang=lang;
+document.documentElement.dir=AR()?'rtl':'ltr';
+document.title=t('title');
+$('#rvmsg').textContent='';
+document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));
+document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+document.querySelectorAll('#lang button').forEach(b=>{
+const on=b.dataset.l===lang;
+b.classList.toggle('on',on);
+b.setAttribute('aria-pressed',on);
+});
+populateReviewBookTypes();
+renderAuthUI();
+}
+
+function setLang(l){
+lang=l==='ar'?'ar':'en';
+try{localStorage.setItem('soultalk-lang',lang)}catch(e){}
+applyLang();mood();draw();wsd();rv();
+}
+
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+window.addEventListener('storage',e=>{
+try{
+if(e.key==='soultalk-state'){
+const s=JSON.parse(e.newValue||'{}');
+Object.keys(cart).forEach(k=>delete cart[k]);
+Object.assign(cart,s.cart||{});
+if(s.reg)reg=s.reg;
+if(Array.isArray(s.customWs))customWs=s.customWs;
+if(s.moodDiscountUnlocked!==undefined)moodDiscountUnlocked=Boolean(s.moodDiscountUnlocked);
+if(s.moodDiscountActive!==undefined)moodDiscountActive=Boolean(s.moodDiscountActive);
+fulfill='pickup';
+draw();wsd();
+}
+if(e.key==='soultalk-reviews'){
+const r=JSON.parse(e.newValue||'null');
+if(r&&Array.isArray(r.list)){RV={list:r.list,votes:r.votes||{}};rv()}
+}
+}catch(err){}
+});
+
+restoreAuthSession();
+applyLang();
+mood();
+draw();
+wsd();
+rv();
+loadRemoteReviews();
+route();
+</script>
+</body>
+</html>
